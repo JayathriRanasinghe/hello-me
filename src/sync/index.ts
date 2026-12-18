@@ -1,0 +1,6 @@
+export { SyncStatus } from './SyncStatus'
+export { SyncProvider } from './SyncProvider'
+export { syncNow, useSyncStore, type SyncState, type SyncStatusKind } from './syncStore'
+export { syncOnce, coalesce, type SyncDeps, type SyncResult } from './syncEngine'
+export { createDriveClient, DriveError, type DriveClient, type DriveFile } from './driveClient'
+export { mergeRecords, type MergeResult } from './merge'

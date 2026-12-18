@@ -1,0 +1,156 @@
+{
+  "source": "https://www.cbsl.gov.lk/en/node/19362",
+  "days": [
+    {
+      "date": "2026-01-03",
+      "name": "Duruthu Full Moon Poya Day",
+      "kind": "poya",
+      "note": "The Buddha's first visit to Sri Lanka"
+    },
+    {
+      "date": "2026-01-15",
+      "name": "Tamil Thai Pongal Day",
+      "kind": "holiday",
+      "note": "Tamil harvest thanksgiving festival"
+    },
+    {
+      "date": "2026-02-01",
+      "name": "Navam Full Moon Poya Day",
+      "kind": "poya",
+      "note": "The Buddha appoints his chief disciples"
+    },
+    {
+      "date": "2026-02-04",
+      "name": "Independence Day",
+      "kind": "holiday",
+      "note": "Independence from Britain, 1948"
+    },
+    {
+      "date": "2026-02-15",
+      "name": "Mahasivarathri Day",
+      "kind": "holiday",
+      "note": "Hindu night honouring Lord Shiva"
+    },
+    {
+      "date": "2026-03-02",
+      "name": "Medin Full Moon Poya Day",
+      "kind": "poya",
+      "note": "The Buddha's first visit home to Kapilavastu"
+    },
+    {
+      "date": "2026-03-21",
+      "name": "Id-Ul-Fitr (Ramazan Festival Day)",
+      "kind": "holiday",
+      "note": "Marks the end of Ramadan fasting"
+    },
+    {
+      "date": "2026-04-01",
+      "name": "Bak Full Moon Poya Day",
+      "kind": "poya",
+      "note": "The Buddha's second visit to Sri Lanka"
+    },
+    {
+      "date": "2026-04-03",
+      "name": "Good Friday",
+      "kind": "holiday",
+      "note": "Christian remembrance of the crucifixion"
+    },
+    {
+      "date": "2026-04-13",
+      "name": "Day prior to Sinhala & Tamil New Year Day",
+      "kind": "holiday",
+      "note": "New Year eve"
+    },
+    {
+      "date": "2026-04-14",
+      "name": "Sinhala & Tamil New Year Day",
+      "kind": "holiday",
+      "note": "Traditional Sinhala and Tamil New Year"
+    },
+    {
+      "date": "2026-05-01",
+      "name": "Vesak Full Moon Poya Day",
+      "kind": "poya",
+      "note": "The Buddha's birth, enlightenment and passing"
+    },
+    { "date": "2026-05-01", "name": "May Day", "kind": "holiday", "note": "International Workers' Day" },
+    {
+      "date": "2026-05-02",
+      "name": "Day following Vesak Full Moon Poya Day",
+      "kind": "holiday",
+      "note": "Vesak celebrations continue"
+    },
+    {
+      "date": "2026-05-28",
+      "name": "Id-Ul-Alha (Hadji Festival Day)",
+      "kind": "holiday",
+      "note": "Islamic festival of sacrifice"
+    },
+    {
+      "date": "2026-05-30",
+      "name": "Adhi Poson Full Moon Poya Day",
+      "kind": "poya",
+      "note": "The extra full moon of a leap month"
+    },
+    {
+      "date": "2026-06-29",
+      "name": "Poson Full Moon Poya Day",
+      "kind": "poya",
+      "note": "The arrival of Buddhism in Sri Lanka"
+    },
+    {
+      "date": "2026-07-29",
+      "name": "Esala Full Moon Poya Day",
+      "kind": "poya",
+      "note": "The Buddha's first sermon; perahera season"
+    },
+    {
+      "date": "2026-08-26",
+      "name": "Milad-Un-Nabi (Holy Prophet's Birthday)",
+      "kind": "holiday",
+      "note": "Birthday of the Prophet Muhammad"
+    },
+    {
+      "date": "2026-08-27",
+      "name": "Nikini Full Moon Poya Day",
+      "kind": "poya",
+      "note": "Marks the first Buddhist council"
+    },
+    {
+      "date": "2026-09-26",
+      "name": "Binara Full Moon Poya Day",
+      "kind": "poya",
+      "note": "Founding of the order of nuns"
+    },
+    {
+      "date": "2026-10-25",
+      "name": "Vap Full Moon Poya Day",
+      "kind": "poya",
+      "note": "End of the monks' rains retreat"
+    },
+    {
+      "date": "2026-11-08",
+      "name": "Deepavali Festival Day",
+      "kind": "holiday",
+      "note": "Hindu festival of lights"
+    },
+    {
+      "date": "2026-11-24",
+      "name": "Il Full Moon Poya Day",
+      "kind": "poya",
+      "note": "The Buddha sends out the first missionaries"
+    },
+    {
+      "date": "2026-12-23",
+      "name": "Unduvap Full Moon Poya Day",
+      "kind": "poya",
+      "note": "Sangamitta Theri brings the Bodhi sapling"
+    },
+    {
+      "date": "2026-12-25",
+      "name": "Christmas Day",
+      "kind": "holiday",
+      "note": "Celebrates the birth of Jesus"
+    }
+  ]
+}

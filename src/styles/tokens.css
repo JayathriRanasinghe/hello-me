@@ -1,0 +1,44 @@
+/*
+ * Design tokens, from the "Sage" design (docs/design/). Tailwind turns each
+ * --color-* into utilities (bg-sage, text-ink…) and each --font-* into
+ * font-serif / font-hand / font-sans.
+ */
+@theme {
+  --font-serif: 'Fraunces Variable', Georgia, serif;
+  --font-hand: 'Caveat', cursive;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+
+  /* cover & chrome */
+  --color-sage: #b7c9b3;
+  --color-forest: #1e3324;
+  --color-cream: #f1e6c8;
+  --color-desk: #262b27;
+  --color-desk-text: #f3e9d2;
+  --color-desk-muted: #cdbf9f;
+
+  /* paper */
+  --color-paper: #faf6ec;
+  --color-paper-edge: #e7dab9;
+  --color-paper-edge-2: #d8c79f;
+  --color-rule: #dccca8;
+  --color-ink: #2a2f45;
+  --color-muted: #6b5a48;
+  --color-chip: #e4d8bc;
+  --color-sticky: #f6e7a8;
+
+  /* section accents (text on paper, all ≥ 4.5:1) */
+  --color-diary: #3e6e8e;
+  --color-gratitude: #b8475f;
+  --color-vision: #b06a12;
+  --color-letters: #6b5b95;
+  --color-calendar: #2f7a5a;
+  --color-poya: #d98e2b;
+
+  /* pastel tab / note fills (dark text on them) */
+  --color-tab-diary: #cfe0ea;
+  --color-tab-gratitude: #f2ced6;
+  --color-tab-vision: #f6ddb0;
+  --color-tab-letters: #dcd3ee;
+  --color-tab-calendar: #cde6d8;
+  --color-poya-fill: #f2c77e;
+}

@@ -1,0 +1,31 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-desk);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ruled notebook lines for handwritten blocks: pair with leading-[36px]. */
+.ruled {
+  background-image: linear-gradient(to bottom, transparent 35px, rgb(62 110 142 / 0.22) 35px);
+  background-size: 100% 36px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

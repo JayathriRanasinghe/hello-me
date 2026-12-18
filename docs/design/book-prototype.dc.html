@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hello, Me — the book</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&amp;family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#3E6E8E}a:hover{color:#2A2F45}
+.serif{font-family:'Fraunces',Georgia,serif}
+.hand{font-family:'Caveat',cursive}
+.ui{font-family:'Inter',system-ui,sans-serif}
+.paper{background-color:#FAF6EC;background-image:radial-gradient(rgba(120,90,50,.05) 1px,transparent 1px);background-size:6px 6px}
+.ruled{background-image:linear-gradient(to bottom,transparent 35px,rgba(62,110,142,.22) 35px);background-size:100% 36px}
+.cloth{background-color:#B7C9B3;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(0,0,0,.035) 0 1px,transparent 1px 4px)}
+.leaf{position:absolute;top:0;width:560px;height:720px;z-index:30;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.leaf-next{left:560px;transform-origin:left center;animation:flipNext .8s cubic-bezier(.45,.05,.3,1) forwards;border-radius:0 6px 6px 0}
+.leaf-prev{left:0;transform-origin:right center;animation:flipPrev .8s cubic-bezier(.45,.05,.3,1) forwards;border-radius:6px 0 0 6px}
+@keyframes flipNext{from{transform:rotateY(0deg)}to{transform:rotateY(-180deg)}}
+@keyframes flipPrev{from{transform:rotateY(0deg)}to{transform:rotateY(180deg)}}
+.curl{background:linear-gradient(135deg,transparent 50%,#E6DCC4 50%,#F6F0E2 80%);border:0;cursor:pointer}
+.curl:hover{background:linear-gradient(135deg,transparent 40%,#E6DCC4 40%,#F6F0E2 80%)}
+.curl-l{background:linear-gradient(225deg,transparent 50%,#E6DCC4 50%,#F6F0E2 80%)}
+.curl-l:hover{background:linear-gradient(225deg,transparent 40%,#E6DCC4 40%,#F6F0E2 80%)}
+@media (prefers-reduced-motion: reduce){.leaf{animation:none;display:none}}
+</style>
+</helmet>
+<div class="ui" style="width: 1440px; height: 1000px; box-sizing: border-box; background-color: #262B27; display: flex; flex-direction: column; align-items: center; padding: 24px 48px; gap: 28px; color: #F3E9D2">
+
+<header style="width: 100%; display: flex; align-items: center; justify-content: space-between; height: 48px">
+<div style="display: flex; align-items: center; gap: 12px">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#B7C9B3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V10"/><path d="M12 14c-4 0-6-2.5-6.5-6 3.5 0 6 2 6.5 6Z"/><path d="M12 10c0-3.5 2-6 6-6.5 0 3.5-2 6-6 6.5Z"/></svg>
+<div class="serif" style="font-size: 28px; font-weight: 700; letter-spacing: .01em">Hello, Me</div>
+</div>
+<div style="display: flex; align-items: center; gap: 16px">
+<button onClick="{{writeToday}}" class="ui" style="height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: #B7C9B3; color: #1E3324; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+Write today</button>
+</div>
+</header>
+
+<div style="position: relative; width: 1120px; height: 720px; perspective: 2400px">
+
+<sc-if value="{{isCover}}" hint-placeholder-val="{{ true }}">
+<div class="cloth" style="position: absolute; left: 560px; top: 0; width: 560px; height: 720px; overflow: hidden; border-radius: 6px 22px 22px 6px; box-shadow: 0 30px 70px rgba(0,0,0,.5); color: #1E3324">
+<div style="position: absolute; left: 0; top: 0; width: 22px; height: 720px; background: rgba(30,51,36,.12)"></div>
+<svg width="300" height="300" viewBox="0 0 300 300" style="position: absolute; right: -40px; top: 70px" aria-hidden="true">
+<path d="M150 270C150 190 150 120 150 40" fill="none" stroke="#1E3324" stroke-width="3" stroke-linecap="round"/>
+<path d="M150 200C110 190 80 160 70 120C110 125 140 155 150 200Z" fill="none" stroke="#1E3324" stroke-width="3" stroke-linejoin="round"/>
+<path d="M150 150C190 140 220 110 228 70C188 76 158 106 150 150Z" fill="none" stroke="#1E3324" stroke-width="3" stroke-linejoin="round"/>
+<path d="M150 100C125 92 110 70 108 44C134 50 148 72 150 100Z" fill="none" stroke="#1E3324" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="150" cy="34" r="9" fill="#F1E6C8" stroke="#1E3324" stroke-width="3"/>
+</svg>
+<div class="ui" style="position: absolute; left: 60px; top: 56px; background: #F1E6C8; padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase">2026 · Volume one</div>
+<div class="serif" style="position: absolute; left: 56px; bottom: 196px; font-style: italic; font-size: 104px; font-weight: 500; line-height: .95; letter-spacing: -.02em">hello,<br>me</div>
+<div class="ui" style="position: absolute; left: 60px; bottom: 140px; font-size: 16px; font-weight: 500">Grow a little, every day.</div>
+<button onClick="{{next}}" class="ui" style="position: absolute; left: 58px; bottom: 52px; height: 48px; padding: 0 26px; border-radius: 999px; border: 0; background: #1E3324; color: #F1E6C8; font-size: 15px; font-weight: 600; cursor: pointer">Open the book</button>
+<div style="position: absolute; right: 64px; top: 0; width: 16px; height: 720px; background: #1E3324; box-shadow: -2px 0 4px rgba(0,0,0,.2)"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{isOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; border-radius: 8px; box-shadow: 0 34px 80px rgba(0,0,0,.55)"></div>
+
+<div class="paper" style="position: absolute; left: 0; top: 0; width: 560px; height: 720px; border-radius: 8px 0 0 8px; box-shadow: -3px 3px 0 #E7DAB9, -6px 6px 0 #D8C79F; box-sizing: border-box; padding: 52px 60px 48px 64px; color: #2A2F45; overflow: hidden">
+
+<sc-if value="{{s1}}" hint-placeholder-val="{{ false }}">
+<div class="cloth" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center">
+<div class="paper" style="width: 340px; box-sizing: border-box; padding: 36px 32px; border: 1px solid #1E3324; border-radius: 14px; text-align: center; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 6px 18px rgba(0,0,0,.3)">
+<div class="serif" style="font-size: 15px; letter-spacing: .18em; text-transform: uppercase; color: #6B5A48">Ex libris</div>
+<div class="serif" style="font-size: 22px; font-style: italic; color: #6B5A48">This journal belongs to</div>
+<div class="hand" style="font-size: 38px; color: #2A2F45; border-bottom: 1px solid #B7A47E; padding-bottom: 4px">your name</div>
+<div class="serif" style="font-size: 17px; color: #6B5A48">Begun on 1 January 2026</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isDay}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px; height: 100%">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #6B5A48">Diary</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: -10px">
+<div class="serif" style="font-size: 38px; font-weight: 600; color: #3E6E8E">{{day.weekday}}</div>
+<div class="serif" style="font-size: 18px; font-style: italic; color: #6B5A48">{{day.date}}</div>
+</div>
+<div style="display: flex; gap: 28px; font-size: 13px; color: #6B5A48; align-items: center">
+<div style="display: flex; align-items: center; gap: 8px">Mood
+<span aria-hidden="true" style="display: flex; gap: 5px"><sc-for list="{{day.moodDots}}" as="m" hint-placeholder-count="5"><span style="width: 14px; height: 14px; border-radius: 50%; box-sizing: border-box; border: 1.5px solid {{m.ring}}; background: {{m.bg}}"></span></sc-for></span>
+<span style="font-weight: 600; color: #2A2F45">{{day.mood}}</span></div>
+<div>Weather <span style="font-weight: 600; color: #2A2F45">{{day.weather}}</span></div>
+<div>Place <span style="font-weight: 600; color: #2A2F45">{{day.place}}</span></div>
+</div>
+<div class="ruled hand" style="flex-grow: 1; font-size: 25px; line-height: 36px; color: #2A2F45">{{day.entry}}</div>
+<div class="serif" style="text-align: center; font-size: 15px; color: #6B5A48">{{day.pageL}}</div>
+</div>
+</sc-if>
+
+<sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 20px; height: 100%">
+<div class="serif" style="font-size: 38px; font-weight: 600; color: #B06A12">Vision board</div>
+<div class="serif" style="font-size: 18px; font-style: italic; color: #6B5A48; margin-top: -14px">2027 — the year I…</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px">
+<div style="position: relative; background: #F6DDB0; padding: 26px 18px 18px; height: 170px; box-sizing: border-box; transform: rotate(-2deg); box-shadow: 0 4px 10px rgba(0,0,0,.15); grid-column: span 2"><div style="position: absolute; top: -10px; left: 45%; width: 70px; height: 20px; background: rgba(255,255,255,.6); transform: rotate(4deg)"></div><div style="font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #6B4A12">Travel</div><div class="hand" style="font-size: 36px; line-height: 1.1; margin-top: 8px">See the sunrise from the top of Sigiriya</div></div>
+<div style="position: relative; background: #CFE0EA; padding: 26px 18px 18px; height: 180px; box-sizing: border-box; transform: rotate(1.5deg); box-shadow: 0 4px 10px rgba(0,0,0,.15)"><div style="position: absolute; top: -10px; left: 35%; width: 60px; height: 20px; background: rgba(255,255,255,.6); transform: rotate(-5deg)"></div><div style="font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #2D5570">Health</div><div class="hand" style="font-size: 30px; line-height: 1.1; margin-top: 8px">Run the Colombo marathon</div></div>
+<div style="position: relative; background: #DCD3EE; padding: 26px 18px 18px; height: 180px; box-sizing: border-box; transform: rotate(-1deg); box-shadow: 0 4px 10px rgba(0,0,0,.15)"><div style="position: absolute; top: -10px; left: 30%; width: 60px; height: 20px; background: rgba(255,255,255,.6); transform: rotate(3deg)"></div><div style="font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #4E4275">Learning</div><div class="hand" style="font-size: 30px; line-height: 1.1; margin-top: 8px">Play one full song on the violin</div></div>
+</div>
+<div class="serif" style="margin-top: auto; text-align: center; font-size: 15px; color: #6B5A48">— 4 —</div>
+</div>
+</sc-if>
+
+<sc-if value="{{s3}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px; height: 100%">
+<div class="serif" style="font-size: 38px; font-weight: 600; color: #6B5B95">Letters</div>
+<div class="serif" style="font-size: 18px; font-style: italic; color: #6B5A48; margin-top: -10px">To my past self — me, in 2021</div>
+<div class="ruled hand" style="flex-grow: 1; font-size: 25px; line-height: 36px; white-space: pre-line">Dear me,
+You are going to worry about so many things this year that never happen. The exam you're scared of? You pass it. Amma's surgery goes well. Keep writing in that little notebook. You'll be glad you did.
+With love,
+— you, in 2026</div>
+<div class="serif" style="text-align: center; font-size: 15px; color: #6B5A48">— 6 —</div>
+</div>
+</sc-if>
+
+<sc-if value="{{s6}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px; height: 100%">
+<div style="align-self: stretch; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #6B5A48">End of the month</div>
+<div class="serif" style="align-self: stretch; font-size: 36px; font-weight: 700; color: #B8475F; margin-top: -10px">December's good things</div>
+<svg width="150" height="172" viewBox="0 0 200 230" role="img" aria-label="A glass jar filled with folded gratitude notes">
+<rect x="58" y="8" width="84" height="26" rx="6" fill="#B06A12"/>
+<path d="M50 40h100c10 0 16 8 16 18v138c0 14-10 24-24 24H58c-14 0-24-10-24-24V58c0-10 6-18 16-18Z" fill="rgba(207,224,234,.35)" stroke="#6E8EA3" stroke-width="2.5"/>
+<rect x="52" y="160" width="34" height="22" rx="3" fill="#F2CED6" transform="rotate(-12 69 171)"/>
+<rect x="92" y="168" width="34" height="22" rx="3" fill="#F6DDB0" transform="rotate(8 109 179)"/>
+<rect x="124" y="156" width="32" height="22" rx="3" fill="#DCD3EE" transform="rotate(-6 140 167)"/>
+<rect x="60" y="130" width="34" height="22" rx="3" fill="#CDE6D8" transform="rotate(14 77 141)"/>
+<rect x="100" y="132" width="34" height="22" rx="3" fill="#F2CED6" transform="rotate(-9 117 143)"/>
+<rect x="74" y="104" width="34" height="22" rx="3" fill="#F6E7A8" transform="rotate(-4 91 115)"/>
+<rect x="116" y="102" width="32" height="22" rx="3" fill="#CFE0EA" transform="rotate(10 132 113)"/>
+<rect x="66" y="76" width="34" height="22" rx="3" fill="#DCD3EE" transform="rotate(6 83 87)"/>
+<path d="M58 60v120" stroke="rgba(255,255,255,.7)" stroke-width="5" stroke-linecap="round"/>
+</svg>
+<div style="display: flex; align-items: baseline; gap: 12px">
+<div class="serif" style="font-size: 56px; font-weight: 700; color: #B8475F; line-height: 1">54</div>
+<div style="font-size: 15px; color: #6B5A48">good things in the jar this month</div>
+</div>
+<div style="align-self: stretch; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; border-top: 1px solid #E1D2B0; border-bottom: 1px solid #E1D2B0; padding: 14px 0; text-align: center">
+<div><div style="font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #6B5A48">Most thanked</div><div class="serif" style="font-size: 22px; font-weight: 600; margin-top: 4px">Amma</div></div>
+<div><div style="font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #6B5A48">Brightest day</div><div class="serif" style="font-size: 22px; font-weight: 600; margin-top: 4px">6 December</div></div>
+<div><div style="font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #6B5A48">Days written</div><div class="serif" style="font-size: 22px; font-weight: 600; margin-top: 4px">18 of 18</div></div>
+</div>
+<button class="ui" style="height: 44px; padding: 0 22px; border-radius: 999px; border: 1.5px solid #B8475F; background: transparent; color: #8E3046; font-size: 14px; font-weight: 600; cursor: pointer">Pick a memory from the jar</button>
+<div class="serif" style="margin-top: auto; font-size: 15px; color: #6B5A48">— 12 —</div>
+</div>
+</sc-if>
+
+<sc-if value="{{s7}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 18px; height: 100%">
+<div class="serif" style="font-size: 38px; font-weight: 600; color: #2F7A5A">Poya &amp; days</div>
+<div class="serif" style="font-size: 22px; font-style: italic; color: #6B5A48; margin-top: -12px">December 2026</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; text-align: center">
+<div style="font-size: 12px; font-weight: 600; color: #6B5A48; padding: 6px 0">Sun</div><div style="font-size: 12px; font-weight: 600; color: #6B5A48; padding: 6px 0">Mon</div><div style="font-size: 12px; font-weight: 600; color: #6B5A48; padding: 6px 0">Tue</div><div style="font-size: 12px; font-weight: 600; color: #6B5A48; padding: 6px 0">Wed</div><div style="font-size: 12px; font-weight: 600; color: #6B5A48; padding: 6px 0">Thu</div><div style="font-size: 12px; font-weight: 600; color: #6B5A48; padding: 6px 0">Fri</div><div style="font-size: 12px; font-weight: 600; color: #6B5A48; padding: 6px 0">Sat</div>
+<sc-for list="{{days}}" as="d" hint-placeholder-count="33">
+<div class="serif" style="height: 50px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 600; border-radius: 50%; width: 50px; margin: 0 auto; box-sizing: border-box; background: {{d.bg}}; border: 2px solid {{d.ring}}">{{d.n}}</div>
+</sc-for>
+</div>
+<div style="display: flex; gap: 22px; font-size: 13px; color: #6B5A48">
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; border-radius: 50%; background: #F2C77E"></span>Poya</div>
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; border-radius: 50%; border: 2px solid #B8475F; box-sizing: border-box"></span>Holiday</div>
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; border-radius: 50%; border: 2px solid #2A2F45; box-sizing: border-box"></span>Today</div>
+</div>
+<div class="serif" style="margin-top: auto; text-align: center; font-size: 15px; color: #6B5A48">— 14 —</div>
+</div>
+</sc-if>
+
+<button class="curl curl-l" onClick="{{prev}}" aria-label="Previous page" style="position: absolute; left: 0; bottom: 0; width: 56px; height: 56px"></button>
+</div>
+
+<div class="paper" style="position: absolute; left: 560px; top: 0; width: 560px; height: 720px; border-radius: 0 8px 8px 0; box-shadow: 3px 3px 0 #E7DAB9, 6px 6px 0 #D8C79F; box-sizing: border-box; padding: 52px 64px 48px 60px; color: #2A2F45; overflow: hidden">
+
+<sc-if value="{{s1}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 22px; height: 100%">
+<div class="serif" style="font-size: 38px; font-weight: 600; color: #2A2F45; text-align: center">Contents</div>
+<div style="width: 60px; height: 1px; background: #B7A47E; margin: -6px auto 6px"></div>
+<sc-for list="{{toc}}" as="t" hint-placeholder-count="5">
+<button onClick="{{t.go}}" class="serif" style="display: flex; align-items: baseline; gap: 10px; width: 100%; min-height: 48px; background: transparent; border: 0; padding: 0; cursor: pointer; color: #2A2F45; text-align: left">
+<span style="font-size: 26px; font-weight: 600">{{t.label}}</span>
+<span style="flex-grow: 1; border-bottom: 2px dotted #B7A47E; transform: translateY(-6px)"></span>
+<span style="font-size: 22px; font-style: italic; color: #6B5A48">{{t.page}}</span>
+</button>
+</sc-for>
+<div class="serif" style="margin-top: auto; text-align: center; font-size: 22px; font-style: italic; color: #6B5A48; line-height: 1.4">One page a day. Three good things.<br>One honest letter, now and then.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isDay}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px; height: 100%">
+<div class="serif" style="font-size: 34px; font-weight: 600; color: #B8475F">Grateful for</div>
+<div class="hand" style="display: flex; flex-direction: column; gap: 8px; font-size: 26px; line-height: 1.2">
+<sc-for list="{{day.good}}" as="g" hint-placeholder-count="3">
+<div style="display: flex; gap: 14px"><span class="serif" style="font-size: 28px; font-weight: 700; color: #B8475F; width: 20px; flex-shrink: 0">{{g.n}}</span><span>{{g.text}}</span></div>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div class="serif" style="font-size: 19px; font-weight: 600; color: #6B5A48">Someone I want to thank</div>
+<div class="hand" style="font-size: 25px; line-height: 1.2">{{day.thank}}</div>
+</div>
+<div style="background: #F6E7A8; padding: 16px 20px; transform: rotate(-1.5deg); box-shadow: 0 6px 14px rgba(0,0,0,.14); display: flex; flex-direction: column; gap: 6px; margin-top: 4px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #6B4A12">Today's prompt</div>
+<div class="serif" style="font-size: 22px; font-weight: 600">{{day.q}}</div>
+<div class="hand" style="font-size: 24px; line-height: 1.2">{{day.a}}</div>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px">
+<sc-for list="{{day.tags}}" as="t" hint-placeholder-count="3"><span style="padding: 6px 14px; border-radius: 999px; background: #E4D8BC; font-size: 13px; font-weight: 500">{{t.label}}</span></sc-for>
+<span style="padding: 6px 14px; border-radius: 999px; border: 1.5px dashed #B7A47E; font-size: 13px; font-weight: 500; color: #6B5A48">+ tag</span>
+</div>
+<div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center">
+<div style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #2F6B4F"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Saved to your Google Drive</div>
+<div class="serif" style="font-size: 15px; color: #6B5A48">{{day.pageR}}</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 20px; height: 100%">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 12px">
+<div style="position: relative; background: #CDE6D8; padding: 26px 18px 18px; height: 180px; box-sizing: border-box; transform: rotate(-1.5deg); box-shadow: 0 4px 10px rgba(0,0,0,.15)"><div style="position: absolute; top: -10px; left: 30%; width: 60px; height: 20px; background: rgba(255,255,255,.6); transform: rotate(-3deg)"></div><div style="font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #245C43">Home</div><div class="hand" style="font-size: 30px; line-height: 1.1; margin-top: 8px">Save for our first home</div></div>
+<div style="position: relative; background: #F2CED6; padding: 26px 18px 18px; height: 180px; box-sizing: border-box; transform: rotate(2deg); box-shadow: 0 4px 10px rgba(0,0,0,.15)"><div style="position: absolute; top: -10px; left: 38%; width: 60px; height: 20px; background: rgba(255,255,255,.6); transform: rotate(5deg)"></div><div style="font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #8E3046">Mind</div><div class="hand" style="font-size: 30px; line-height: 1.1; margin-top: 8px">Read 24 books, 6 of them Sinhala</div></div>
+<div style="position: relative; background: #F6E7A8; padding: 26px 18px 18px; height: 170px; box-sizing: border-box; transform: rotate(1deg); box-shadow: 0 4px 10px rgba(0,0,0,.15); grid-column: span 2"><div style="position: absolute; top: -10px; left: 44%; width: 70px; height: 20px; background: rgba(255,255,255,.6); transform: rotate(-4deg)"></div><div style="font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #6B4A12">Family</div><div class="hand" style="font-size: 36px; line-height: 1.1; margin-top: 8px">Plant a jak tree in Seeya's garden</div></div>
+</div>
+<button class="ui" style="height: 92px; border: 2px dashed #B7A47E; border-radius: 6px; background: transparent; color: #6B5A48; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Pin a picture or a dream</button>
+<div class="serif" style="margin-top: auto; text-align: center; font-size: 15px; color: #6B5A48">— 5 —</div>
+</div>
+</sc-if>
+
+<sc-if value="{{s3}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 18px; height: 100%">
+<div class="serif" style="font-size: 18px; font-style: italic; color: #6B5A48; align-self: flex-start">To my future self</div>
+<div style="position: relative; width: 400px; height: 250px; margin-top: 2px; background: #EADBB8; border-radius: 4px; box-shadow: 0 10px 24px rgba(0,0,0,.2)">
+<svg width="400" height="250" viewBox="0 0 400 250" style="position: absolute; inset: 0" aria-hidden="true"><path d="M0 0 200 140 400 0" fill="#E1CFA6" stroke="#C9B48A" stroke-width="1.5"/><path d="M0 250 160 120M400 250 240 120" stroke="#C9B48A" stroke-width="1.5"/></svg>
+<div style="position: absolute; left: 164px; top: 106px; width: 72px; height: 72px; border-radius: 50%; background: #8E2B3A; box-shadow: 0 3px 6px rgba(0,0,0,.3), inset 0 0 0 5px #7A2231; display: flex; align-items: center; justify-content: center">
+<svg width="42" height="27" viewBox="0 0 64 40" fill="none" stroke="#E2C67A" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M32 4C38 14 38 26 32 36C26 26 26 14 32 4Z"/><path d="M32 36C22 30 16 20 14 10C24 14 30 24 32 36Z"/><path d="M32 36C42 30 48 20 50 10C40 14 34 24 32 36Z"/></svg>
+</div>
+<div class="hand" style="position: absolute; left: 24px; bottom: 16px; font-size: 26px">To me, in 2027</div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 14px">
+<div class="serif" style="font-size: 26px; font-weight: 600">Sealed until 18 December 2027</div>
+<div style="font-size: 14px; color: #6B5A48">Written today. You'll get a gentle reminder the morning it opens.</div>
+</div>
+<div class="serif" style="font-size: 56px; font-weight: 700; color: #6B5B95; line-height: 1">365</div>
+<div style="font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #6B5A48; margin-top: -10px">days to go</div>
+<button class="ui" style="height: 44px; padding: 0 22px; border-radius: 999px; border: 0; background: #6B5B95; color: #FFFFFF; font-size: 14px; font-weight: 600; cursor: pointer">Write a new letter</button>
+<div class="serif" style="margin-top: auto; font-size: 15px; color: #6B5A48">— 7 —</div>
+</div>
+</sc-if>
+
+<sc-if value="{{s6}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 18px; height: 100%">
+<div class="serif" style="font-size: 22px; font-style: italic; color: #6B5A48">Unfolded from the jar</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px">
+<sc-for list="{{notes}}" as="n" hint-placeholder-count="6">
+<div style="height: 140px; box-sizing: border-box; padding: 14px 16px; box-shadow: 0 4px 10px rgba(0,0,0,.13); background: {{n.bg}}; transform: rotate({{n.tilt}})">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #5A4632">{{n.date}}</div>
+<div class="hand" style="font-size: 24px; line-height: 1.15; margin-top: 6px; color: #2A2F45">{{n.text}}</div>
+</div>
+</sc-for>
+</div>
+<div class="serif" style="margin-top: auto; text-align: center; font-size: 15px; color: #6B5A48">— 13 —</div>
+</div>
+</sc-if>
+
+<sc-if value="{{s7}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 18px; height: 100%">
+<div class="serif" style="font-size: 30px; font-weight: 700">Days to remember</div>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{events}}" as="e" hint-placeholder-count="5">
+<div style="display: flex; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid #E1D2B0">
+<span style="width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; background: {{e.color}}"></span>
+<div style="flex-grow: 1"><div class="serif" style="font-size: 22px; font-weight: 600">{{e.name}}</div><div style="font-size: 13px; color: #6B5A48; margin-top: 2px">{{e.note}}</div></div>
+<div class="serif" style="font-size: 18px; font-style: italic; color: #6B5A48">{{e.when}}</div>
+</div>
+</sc-for>
+</div>
+<button onClick="{{toggleRemind}}" aria-pressed="{{remindPressed}}" class="ui" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 0 4px; background: transparent; border: 0; cursor: pointer; color: #2A2F45; text-align: left; font-size: 15px; font-weight: 500">
+Remind me the evening before each Poya
+<span style="width: 48px; height: 28px; border-radius: 999px; flex-shrink: 0; position: relative; background: {{remindTrack}}"><span style="position: absolute; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; left: {{remindKnob}}"></span></span>
+</button>
+<div class="serif" style="margin-top: auto; text-align: center; font-size: 15px; color: #6B5A48">— 15 —</div>
+</div>
+</sc-if>
+
+<button class="curl" onClick="{{next}}" aria-label="Next page" style="position: absolute; right: 0; bottom: 0; width: 56px; height: 56px"></button>
+</div>
+
+<div style="position: absolute; left: 520px; top: 0; width: 80px; height: 720px; pointer-events: none; background: linear-gradient(to right, transparent, rgba(60,40,20,.10) 40%, rgba(60,40,20,.28) 50%, rgba(60,40,20,.10) 60%, transparent)"></div>
+
+<div style="position: absolute; left: 600px; top: 700px; width: 22px; height: 76px; background: #1E3324; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%)"></div>
+
+<nav aria-label="Sections" style="position: absolute; left: 1120px; top: 60px; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<button onClick="{{t.go}}" aria-current="{{t.current}}" class="serif" style="height: 108px; border: 0; border-radius: 0 10px 10px 0; writing-mode: vertical-rl; font-size: 18px; font-weight: 700; color: #2A2F45; cursor: pointer; box-shadow: 3px 3px 8px rgba(0,0,0,.25); width: {{t.w}}; background: {{t.bg}}">{{t.label}}</button>
+</sc-for>
+</nav>
+</sc-if>
+
+<sc-if value="{{flipping}}" hint-placeholder-val="{{ false }}">
+<div class="leaf {{leafCls}}" style="background: {{leafBg}}"></div>
+</sc-if>
+</div>
+
+<div style="display: flex; align-items: center; gap: 24px">
+<button onClick="{{prev}}" disabled="{{atStart}}" class="ui" style="height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(243,233,210,.35); background: transparent; color: #F3E9D2; font-size: 14px; font-weight: 500; cursor: pointer; opacity: {{prevOpacity}}">← Previous page</button>
+<div class="serif" style="min-width: 220px; text-align: center; font-size: 20px; font-style: italic; color: #CDBF9F">{{where}}</div>
+<button onClick="{{next}}" disabled="{{atEnd}}" class="ui" style="height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(243,233,210,.35); background: transparent; color: #F3E9D2; font-size: 14px; font-weight: 500; cursor: pointer; opacity: {{nextOpacity}}">Next page →</button>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { spread: 0, flip: null, flipCover: false, remind: true };
+    this.timers = [];
+  }
+  componentWillUnmount() { this.timers.forEach(clearTimeout); }
+  go(to) {
+    const s = this.state.spread;
+    if (this.state.flip || to === s || to < 0 || to > 7) return;
+    const reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { this.setState({ spread: to }); return; }
+    this.setState({ flip: to > s ? 'next' : 'prev', flipCover: s === 0 || to === 0 });
+    this.timers.push(setTimeout(() => this.setState({ spread: to }), 380));
+    this.timers.push(setTimeout(() => this.setState({ flip: null }), 820));
+  }
+  days() {
+    const dots = (n) => [1, 2, 3, 4, 5].map((i) => ({ bg: i === n ? '#D98E2B' : 'transparent', ring: i === n ? '#D98E2B' : '#B7A47E' }));
+    const good = (xs) => xs.map((text, i) => ({ n: String(i + 1), text }));
+    return {
+      4: { weekday: 'Thursday', date: '17 December 2026', moodDots: dots(3), mood: 'Okay', weather: 'Humid, cloudy', place: 'Colombo',
+        entry: 'Long day at the office. The client changed the requirements again, so most of the morning went on rewriting things I finished on Tuesday. Walked to Galle Face after work to clear my head, bought isso wade from the cart and watched the ships waiting outside the harbour.',
+        good: good(['Isso wade and the sea breeze', 'Malli fixed my bicycle chain', 'A good night\'s sleep, finally']),
+        thank: 'Thaththa, for calling just to ask if I had eaten.', q: 'What did you learn today?', a: 'Rewriting isn\'t wasted if it ends up better.',
+        tags: ['work', 'galle face'].map((label) => ({ label })), pageL: '— 8 —', pageR: '— 9 —' },
+      5: { weekday: 'Friday', date: '18 December 2026', moodDots: dots(4), mood: 'Good', weather: 'Rainy evening', place: 'Kandy',
+        entry: 'Took the evening train home. The rain started before Peradeniya and didn\'t stop. Amma made kiribath because it has been a long week, and we ate it on the verandah watching the drains overflow. Finished the first draft of the project today. Not perfect, but done.',
+        good: good(['Amma\'s kiribath on a rainy evening', 'The train left on time, for once', 'Kasun helped me fix that bug']),
+        thank: 'Nangi, for listening without trying to fix anything.', q: 'What made you smile today?', a: 'Seeya on video call, showing us only his eyebrow.',
+        tags: ['family', 'rain', 'home'].map((label) => ({ label })), pageL: '— 10 —', pageR: '— 11 —' }
+    };
+  }
+  renderVals() {
+    const s = this.state.spread;
+    const D = this.days();
+    const sections = [['Vision board', 2, 2, '#F6DDB0', 'p. 4'], ['Letters', 3, 3, '#DCD3EE', 'p. 6'], ['Daily pages', 5, 4, '#CFE0EA', 'p. 8'], ['Good things', 6, 6, '#F2CED6', 'p. 12'], ['Poya & days', 7, 7, '#CDE6D8', 'p. 14']];
+    const isActive = (from, to) => s >= Math.min(from, to) && s <= Math.max(from, to);
+    const tabs = sections.map(([k, to, from, bg]) => ({ label: k, bg, w: isActive(from, to) ? '58px' : '44px', current: isActive(from, to) ? 'page' : 'false', go: () => this.go(to) }));
+    const toc = sections.map(([k, to, from, bg, page]) => ({ label: k, page, go: () => this.go(from) }));
+    const days = [{ n: '', bg: 'transparent', ring: 'transparent' }, { n: '', bg: 'transparent', ring: 'transparent' }];
+    for (let d = 1; d <= 31; d++) days.push({ n: String(d), bg: d === 23 ? '#F2C77E' : 'transparent', ring: d === 18 ? '#2A2F45' : (d === 25 ? '#B8475F' : 'transparent') });
+    const events = [
+      { name: 'Unduvap Poya', note: 'Sil, dansal and a quiet evening', when: 'Wed 23 Dec', color: '#D98E2B' },
+      { name: 'Christmas', note: 'Public holiday', when: 'Fri 25 Dec', color: '#B8475F' },
+      { name: 'Duruthu Poya', note: 'Kelaniya perahera season', when: 'January', color: '#D98E2B' },
+      { name: 'Thai Pongal', note: 'Harvest festival', when: 'Mid-January', color: '#B8475F' },
+      { name: 'Sinhala & Tamil New Year', note: 'Avurudu nekath times added', when: 'April', color: '#B8475F' }
+    ];
+    const names = ['Cover', 'Contents', 'Vision board', 'Letters', 'Thursday 17 Dec', 'Friday 18 Dec · today', 'Good things', 'Poya & days'];
+    const notes = [
+      ['2 December', 'First mango of the season from our own tree', '#F6DDB0', '-1.5deg'],
+      ['6 December', 'Nangi got her university letter!', '#F2CED6', '1.5deg'],
+      ['9 December', 'Fixed the leaking tap all by myself', '#CFE0EA', '1deg'],
+      ['13 December', 'A long, slow call with Seeya', '#CDE6D8', '-1deg'],
+      ['17 December', 'Isso wade and the sea breeze', '#DCD3EE', '-2deg'],
+      ['18 December', 'Amma\'s kiribath on a rainy evening', '#F6E7A8', '1.5deg']
+    ].map(([date, text, bg, tilt]) => ({ date, text, bg, tilt }));
+    const flip = this.state.flip;
+    return {
+      tabs, toc, days, events, notes,
+      day: D[s] || D[5],
+      isCover: s === 0, isOpen: s > 0, isDay: s === 4 || s === 5,
+      s1: s === 1, s2: s === 2, s3: s === 3, s6: s === 6, s7: s === 7,
+      flipping: !!flip,
+      leafCls: flip === 'prev' ? 'leaf-prev' : 'leaf-next',
+      leafBg: this.state.flipCover ? '#B7C9B3' : '#F6F0E2',
+      next: () => this.go(s + 1), prev: () => this.go(s - 1),
+      writeToday: () => this.go(5),
+      atStart: s === 0, atEnd: s === 7,
+      prevOpacity: s === 0 ? '0.4' : '1', nextOpacity: s === 7 ? '0.4' : '1',
+      where: names[s] + ' · ' + (s + 1) + ' of 8',
+      remindPressed: this.state.remind ? 'true' : 'false',
+      remindTrack: this.state.remind ? '#2F7A5A' : '#B7A47E',
+      remindKnob: this.state.remind ? '23px' : '3px',
+      toggleRemind: () => this.setState({ remind: !this.state.remind })
+    };
+  }
+}
+</script>
+</body>
+</html>
