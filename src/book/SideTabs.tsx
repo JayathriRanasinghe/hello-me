@@ -12,12 +12,13 @@ interface SideTabsProps {
 
 /** Vertical section tabs sticking out of the right edge of the book. Sized in real px so they stay tappable. */
 export function SideTabs({ section, scale, onGo }: SideTabsProps) {
-  const minHeight = Math.max(Math.round(108 * scale), 84)
-  const fontSize = Math.max(Math.round(18 * scale), 14)
+  // Everything scales with the book so the five tabs always fit beside a page (about 640px of its 720 at scale 1).
+  const minHeight = Math.round(96 * scale)
+  const fontSize = Math.max(Math.round(16 * scale), 12)
   // Breathing room so labels never touch the tab's ends or sides.
-  const padBlock = Math.max(Math.round(16 * scale), 12)
+  const padBlock = Math.max(Math.round(12 * scale), 6)
   const padInline = Math.max(Math.round(10 * scale), 8)
-  const gap = Math.max(Math.round(8 * scale), 4)
+  const gap = Math.max(Math.round(6 * scale), 3)
 
   const follow = (to: string) => (e: MouseEvent<HTMLAnchorElement>) => {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
@@ -26,7 +27,7 @@ export function SideTabs({ section, scale, onGo }: SideTabsProps) {
   }
 
   return (
-    <nav aria-label="Sections" style={{ paddingTop: Math.round(60 * scale) }}>
+    <nav aria-label="Sections" style={{ paddingTop: Math.round(40 * scale) }}>
       <ul className="flex flex-col" style={{ gap }}>
         {sectionTabs(today()).map((tab) => {
           const active = section !== null && tab.sections.includes(section)
