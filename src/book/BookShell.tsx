@@ -244,7 +244,7 @@ function NotepadBook({ nav, pathname, turn, goHome }: BookViewProps) {
           className="flex min-h-11 items-center gap-1.5 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-desk-text"
         >
           <SproutIcon size={24} />
-          <span className="font-serif text-xl font-bold tracking-[0.01em]">Hello, Me</span>
+          <span className="font-serif text-xl font-bold tracking-[0.01em] whitespace-nowrap">Hello, Me</span>
         </Link>
         <div className="flex items-center gap-2">
           <button

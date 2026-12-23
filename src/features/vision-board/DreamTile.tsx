@@ -61,7 +61,7 @@ export function DreamTile({ item, index, wide, onEdit, onToggleDone }: DreamTile
       {done && (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute right-12 bottom-3 -rotate-12 rounded-md border-[2.5px] border-calendar px-2 py-0.5 font-sans text-sm font-extrabold tracking-[.14em] text-calendar uppercase opacity-90"
+          className="pointer-events-none absolute top-3 right-3 rotate-6 rounded-md border-[2.5px] border-calendar px-2 py-0.5 font-sans text-sm font-extrabold tracking-[.14em] text-calendar uppercase opacity-90"
         >
           Done
         </span>

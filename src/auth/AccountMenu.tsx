@@ -8,7 +8,7 @@ import { syncNow, useSyncStore } from '@/sync/syncStore'
 import { useAuthStore } from './authStore'
 
 const pill =
-  'inline-flex min-h-11 items-center gap-2 rounded-full px-4 font-sans text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-desk-text'
+  'inline-flex min-h-11 items-center whitespace-nowrap gap-2 rounded-full px-4 font-sans text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-desk-text'
 
 export function GoogleMark() {
   return (
@@ -78,10 +78,17 @@ export function AccountMenu() {
           onClick={signIn}
           disabled={busy}
           aria-busy={busy}
+          aria-label={busy ? undefined : 'Sign in with Google'}
           className={`${pill} bg-sage text-forest hover:bg-cream disabled:cursor-wait disabled:opacity-80`}
         >
           <GoogleMark />
-          {busy ? 'Signing in…' : 'Sign in with Google'}
+          {busy ? (
+            'Signing in…'
+          ) : (
+            <>
+              Sign in<span className="max-[440px]:hidden">&nbsp;with Google</span>
+            </>
+          )}
         </button>
         {error && (
           <p role="alert" className="max-w-64 text-right font-sans text-xs text-desk-text">
