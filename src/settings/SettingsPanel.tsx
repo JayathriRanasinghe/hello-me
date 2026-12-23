@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { THEMES, useAppearance, type ColorMode } from './appearance'
 import { useSettingsPanel } from './panelStore'
+import { SyncSection } from './SyncSection'
 
 const MODES: { id: ColorMode; label: string }[] = [
   { id: 'light', label: 'Light' },
@@ -142,7 +143,29 @@ export function SettingsPanel() {
           </div>
         </fieldset>
 
-        <p className="mt-6 text-sm text-muted">These choices are saved on this device only.</p>
+        <p className="mt-3 text-xs text-muted">Appearance is saved on this device only.</p>
+
+        <SyncSection />
+
+        <p className="mt-6 border-t border-line pt-4 text-sm text-muted">
+          <a
+            href="/privacy.html"
+            target="_blank"
+            rel="noopener"
+            className="font-semibold text-ink underline underline-offset-4"
+          >
+            Privacy policy
+          </a>
+          {' · '}
+          <a
+            href="https://github.com/JayathriRanasinghe/hello-me"
+            target="_blank"
+            rel="noopener"
+            className="underline underline-offset-4"
+          >
+            Source code
+          </a>
+        </p>
       </div>
     </div>
   )

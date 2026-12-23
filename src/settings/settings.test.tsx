@@ -1,8 +1,11 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { useAuthStore } from '@/auth'
+import { useSyncStore } from '@/sync'
 import { APPEARANCE_KEY, applyAppearance, loadAppearance, resolveMode, useAppearance } from './appearance'
 import { useSettingsPanel } from './panelStore'
 import { SettingsPanel } from './SettingsPanel'
+import { SyncSection } from './SyncSection'
 
 beforeEach(() => {
   localStorage.clear()
@@ -59,5 +62,45 @@ describe('SettingsPanel', () => {
 
     fireEvent.keyDown(document, { key: 'Escape' })
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+})
+
+describe('SyncSection', () => {
+  const initialAuth = useAuthStore.getState()
+  afterEach(() => {
+    useAuthStore.setState(initialAuth, true)
+    useSyncStore.setState({ status: 'local-only', lastSyncAt: null, message: null })
+  })
+
+  it('explains that sync is off when there is no client id', () => {
+    useAuthStore.setState({ status: 'unconfigured', init: () => {} })
+    render(<SyncSection />)
+    expect(screen.getByText(/isn't switched on/)).toBeInTheDocument()
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
+  })
+
+  it('offers Google sign-in when signed out', () => {
+    const signIn = vi.fn()
+    useAuthStore.setState({ status: 'signedOut', signIn, init: () => {} })
+    render(<SyncSection />)
+    fireEvent.click(screen.getByRole('button', { name: 'Sign in with Google' }))
+    expect(signIn).toHaveBeenCalled()
+  })
+
+  it('shows the account and sync state, and signs out', () => {
+    const signOut = vi.fn()
+    useAuthStore.setState({
+      status: 'signedIn',
+      user: { name: 'Asha', email: 'asha@example.com' },
+      signOut,
+      init: () => {},
+    })
+    useSyncStore.setState({ status: 'error', lastSyncAt: null, message: "Couldn't reach Google Drive." })
+    render(<SyncSection />)
+    expect(screen.getByText('asha@example.com')).toBeInTheDocument()
+    expect(screen.getByText("Couldn't reach Google Drive.")).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Sync now' })).toBeEnabled()
+    fireEvent.click(screen.getByRole('button', { name: 'Sign out' }))
+    expect(signOut).toHaveBeenCalled()
   })
 })

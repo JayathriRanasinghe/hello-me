@@ -4,3 +4,4 @@ export { syncNow, useSyncStore, type SyncState, type SyncStatusKind } from './sy
 export { syncOnce, coalesce, type SyncDeps, type SyncResult } from './syncEngine'
 export { createDriveClient, DriveError, type DriveClient, type DriveFile } from './driveClient'
 export { mergeRecords, type MergeResult } from './merge'
+export { syncLine } from './syncLine'

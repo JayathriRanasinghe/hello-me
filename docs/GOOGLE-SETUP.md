@@ -6,8 +6,8 @@ own Google Drive** (`appDataFolder`). The app can only see that folder: not
 the rest of their Drive.
 
 To turn sync on for your copy of the app you need one thing: a Google OAuth
-**client ID**. Without it the app still works fully on one device and shows
-"Sync not set up" in the header.
+**client ID**. Without it the app still works fully on one device, and Settings → Account &
+sync says sync isn't switched on.
 
 > **The client ID is not a secret.** It is shipped inside the JavaScript that
 > every visitor downloads, and Google expects that. What protects your users is
@@ -30,6 +30,10 @@ To turn sync on for your copy of the app you need one thing: a Google OAuth
 2. **User type: External**, then **Create**.
 3. Fill in the app name (`Hello, Me`), a user support email and a developer
    contact email. A logo and links are optional while testing.
+   - **Privacy policy link:** `https://<your-domain>/privacy.html` (the app
+     ships one in `public/privacy.html`; edit the contact and hosting details
+     if you run your own copy). Google requires it before you publish.
+   - **Authorized domains:** your production domain, e.g. `<project>.vercel.app`.
 4. **Scopes** (Data access): click **Add or remove scopes** and add:
    - `https://www.googleapis.com/auth/drive.appdata` (See, create, and delete
      its own configuration data in your Google Drive)
@@ -76,7 +80,7 @@ VITE_GOOGLE_CLIENT_ID=1234567890-abcdefg.apps.googleusercontent.com
 ```
 
 Restart `npm run dev` (Vite reads env files at startup) and open
-<http://localhost:5173>. The header should now show **Sign in with Google**.
+<http://localhost:5173>. The header and Settings → Account & sync should now show **Sign in with Google**.
 
 ## 5. Set it in Vercel
 
@@ -108,7 +112,7 @@ Restart `npm run dev` (Vite reads env files at startup) and open
 
 | Symptom                                       | Fix                                                                                                                                                     |
 | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| "Sync not set up" in the header               | `VITE_GOOGLE_CLIENT_ID` is empty in this build. Set it and restart / redeploy.                                                                          |
+| Settings says sync isn't switched on          | `VITE_GOOGLE_CLIENT_ID` is empty in this build. Set it and restart / redeploy.                                                                          |
 | Popup says `Error 400: origin_mismatch`       | The page's exact origin is not in Authorized JavaScript origins (check `http` vs `https`, port, `www`).                                                 |
 | `Error 403: access_denied` / "not completed…" | The app is in Testing and this account is not a test user. Add it, or publish the app.                                                                  |
 | Sign-in window blocked                        | Allow pop-ups for the site.                                                                                                                             |

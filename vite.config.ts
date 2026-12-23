@@ -27,6 +27,8 @@ export default defineConfig({
       },
       workbox: {
         navigateFallback: '/index.html',
+        // Real pages that must not be swapped for the app shell.
+        navigateFallbackDenylist: [/^\/privacy/],
         globPatterns: ['**/*.{js,css,html,svg,woff2}'],
       },
     }),

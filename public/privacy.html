@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Privacy policy for Hello, Me, a diary and gratitude journal." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Privacy policy · Hello, Me</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --paper: #faf6ec;
+        --ink: #2a2f45;
+        --muted: #6b5a48;
+        --accent: #1e3324;
+        --line: #e1d2b0;
+        --desk: #262b27;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #262521;
+          --ink: #ece5d4;
+          --muted: #bdb09a;
+          --accent: #b7c9b3;
+          --line: #423e35;
+          --desk: #121412;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--desk);
+        color: var(--ink);
+        font:
+          17px/1.65 system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+      }
+      main {
+        max-width: 720px;
+        margin: 32px auto;
+        padding: 40px clamp(20px, 6vw, 56px) 48px;
+        background: var(--paper);
+        border-radius: 12px;
+      }
+      @media (max-width: 760px) {
+        main {
+          margin: 0;
+          border-radius: 0;
+          min-height: 100vh;
+        }
+      }
+      h1,
+      h2 {
+        font-family: Georgia, 'Times New Roman', serif;
+        line-height: 1.2;
+        color: var(--accent);
+      }
+      h1 {
+        font-size: 2.2rem;
+        margin: 0 0 4px;
+      }
+      h2 {
+        font-size: 1.35rem;
+        margin: 2em 0 0.4em;
+        padding-top: 1em;
+        border-top: 1px solid var(--line);
+      }
+      .meta {
+        color: var(--muted);
+        margin: 0 0 1.5em;
+      }
+      .summary {
+        background: color-mix(in srgb, var(--accent) 10%, transparent);
+        border-radius: 10px;
+        padding: 16px 20px;
+      }
+      .summary ul {
+        margin: 0;
+        padding-left: 1.2em;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 3px;
+      }
+      code {
+        font-size: 0.9em;
+        overflow-wrap: anywhere;
+      }
+      .back {
+        display: inline-block;
+        margin-bottom: 24px;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="/">← Back to Hello, Me</a>
+      <h1>Privacy policy</h1>
+      <p class="meta">Hello, Me · Last updated 23 December 2026</p>
+
+      <div class="summary">
+        <p><strong>In short:</strong></p>
+        <ul>
+          <li>Hello, Me has no server of its own and no accounts. Nobody but you can read your journal.</li>
+          <li>Your entries are saved in your browser on your device.</li>
+          <li>
+            If you choose to sign in with Google, a copy is kept in a private, hidden folder in
+            <em>your own</em> Google Drive. The app cannot see anything else in your Drive.
+          </li>
+          <li>No analytics, no advertising, no tracking, and nothing is sold or shared.</li>
+        </ul>
+      </div>
+
+      <h2>Who we are</h2>
+      <p>
+        Hello, Me is a free, open-source diary and gratitude journal. Its source code is public at
+        <a href="https://github.com/JayathriRanasinghe/hello-me">github.com/JayathriRanasinghe/hello-me</a>,
+        so anyone can check that it works the way this page describes.
+      </p>
+
+      <h2>What is stored, and where</h2>
+      <p>
+        Everything you write (diary entries, gratitude lists, your vision board, letters, photos you add and
+        your settings) is stored in your browser's own storage (IndexedDB) on the device you are using. It
+        stays there until you delete it or clear this site's data in your browser.
+      </p>
+      <p>
+        A few small preferences are kept in your browser's local storage: your theme and light/dark choice,
+        and, if you have signed in, a note that you signed in before and your email address, so the app can
+        reconnect to Google on your next visit without asking again.
+      </p>
+      <p>
+        Hello, Me does not use cookies, and it does not send your journal or your preferences to us or to any
+        server we run. We do not run one.
+      </p>
+
+      <h2>Google sign-in and Google Drive (optional)</h2>
+      <p>
+        Signing in with Google is optional. The app works fully without it, but then your journal exists only
+        on one device. If you sign in, Hello, Me asks Google for these permissions:
+      </p>
+      <ul>
+        <li>
+          <strong>Google Drive app data</strong> (<code>drive.appdata</code>): to create, read, update and
+          delete its own files in a hidden application folder in your Google Drive. This is how your journal
+          is backed up and kept in step between your devices. This permission does <em>not</em> give the app
+          access to any of your other files, folders or documents in Drive.
+        </li>
+        <li>
+          <strong>Your basic profile</strong> (<code>openid</code>, <code>email</code>, <code>profile</code>):
+          your name, email address and profile picture, shown only in the app's account menu so you can see
+          which Google account you are syncing with.
+        </li>
+      </ul>
+      <p>
+        Your journal travels directly between your browser and Google's servers. It never passes through a
+        server of ours. The access token Google gives the app is kept in memory only and is forgotten when you
+        close the page; signing out revokes it.
+      </p>
+      <p>
+        Hello, Me's use and transfer of information received from Google APIs adheres to the
+        <a href="https://developers.google.com/terms/api-services-user-data-policy"
+          >Google API Services User Data Policy</a
+        >, including the Limited Use requirements. Specifically, Google user data is used only to provide the
+        sync feature you can see in the app; it is not transferred to anyone, not used for advertising, not
+        used to train any AI or machine-learning model, and not read by any person.
+      </p>
+      <p>
+        Your data in Google Drive is also covered by
+        <a href="https://policies.google.com/privacy">Google's privacy policy</a>. When sign-in is available,
+        the page loads Google's sign-in script from Google, which Google may use as its own policy describes.
+      </p>
+
+      <h2>Hosting</h2>
+      <p>
+        The app's files are served by <a href="https://vercel.com/legal/privacy-policy">Vercel</a>. Like any
+        web host, Vercel may keep standard technical logs of requests (such as IP address, browser type and
+        time) for security and reliability. These logs never contain your journal, which is never sent to
+        Vercel. The fonts are bundled with the app, so no font service is contacted.
+      </p>
+
+      <h2>Deleting your data</h2>
+      <ul>
+        <li>
+          <strong>On a device:</strong> clear this site's data in your browser's settings (sometimes called
+          "Site data" or "Cookies and site data"). This removes everything Hello, Me stored on that device.
+        </li>
+        <li>
+          <strong>In Google Drive:</strong> open Google Drive → Settings → Manage apps → Hello, Me → Options →
+          <em>Delete hidden app data</em>. To also remove the app's access, visit
+          <a href="https://myaccount.google.com/connections">your Google Account's third-party connections</a
+          >.
+        </li>
+      </ul>
+      <p>Because we never hold a copy of your data, there is nothing for us to delete on our side.</p>
+
+      <h2>Children</h2>
+      <p>
+        Hello, Me is not directed at children under 13, and we do not knowingly collect information from
+        anyone. Signing in with Google is subject to Google's own age rules.
+      </p>
+
+      <h2>Changes to this policy</h2>
+      <p>
+        If this policy changes, the new version will be posted here with a new date. Every change is also
+        visible in the project's public history on GitHub.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions or concerns? Open an issue at
+        <a href="https://github.com/JayathriRanasinghe/hello-me/issues"
+          >github.com/JayathriRanasinghe/hello-me/issues</a
+        >.
+      </p>
+    </main>
+  </body>
+</html>

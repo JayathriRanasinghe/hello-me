@@ -13,13 +13,10 @@ afterEach(() => {
 })
 
 describe('AccountMenu', () => {
-  it('says sync is not set up when there is no client id', () => {
+  it('shows nothing in the header when there is no client id', () => {
     useAuthStore.setState({ status: 'unconfigured' })
-    render(<AccountMenu />)
-    expect(screen.getByText('Sync not set up')).toHaveAttribute(
-      'title',
-      expect.stringContaining('VITE_GOOGLE_CLIENT_ID'),
-    )
+    const { container } = render(<AccountMenu />)
+    expect(container).toBeEmptyDOMElement()
   })
 
   it('offers Google sign-in when signed out', () => {

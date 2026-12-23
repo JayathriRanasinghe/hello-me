@@ -3,13 +3,14 @@
  * avatar button with a small account menu when signed in.
  */
 import { useEffect, useId, useRef, useState } from 'react'
+import { syncLine } from '@/sync/syncLine'
 import { syncNow, useSyncStore } from '@/sync/syncStore'
 import { useAuthStore } from './authStore'
 
 const pill =
   'inline-flex min-h-11 items-center gap-2 rounded-full px-4 font-sans text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-desk-text'
 
-function GoogleMark() {
+export function GoogleMark() {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <path
@@ -18,23 +19,6 @@ function GoogleMark() {
       />
     </svg>
   )
-}
-
-function syncLine(status: string, lastSyncAt: string | null, message: string | null): string {
-  switch (status) {
-    case 'syncing':
-      return 'Syncing…'
-    case 'offline':
-      return 'Offline — saved on this device'
-    case 'error':
-      return message ?? "Couldn't sync — will retry"
-    case 'synced':
-      return lastSyncAt
-        ? `Synced ${new Date(lastSyncAt).toLocaleTimeString(undefined, { timeStyle: 'short' })}`
-        : 'Saved to your Google Drive'
-    default:
-      return 'Saved on this device'
-  }
 }
 
 export function AccountMenu() {
@@ -82,16 +66,8 @@ export function AccountMenu() {
     }
   }, [menuOpen])
 
-  if (status === 'unconfigured') {
-    return (
-      <span
-        className="font-sans text-sm text-desk-muted"
-        title="Google Drive sync is not set up for this copy of Hello, Me. Set VITE_GOOGLE_CLIENT_ID (see docs/GOOGLE-SETUP.md). Your journal is saved on this device."
-      >
-        Sync not set up
-      </span>
-    )
-  }
+  // Without a client ID there is nothing to sign in to; Settings → Account & sync explains why.
+  if (status === 'unconfigured') return null
 
   if (status !== 'signedIn' || !user) {
     const busy = status === 'signingIn'
