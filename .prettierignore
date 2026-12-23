@@ -3,3 +3,6 @@ dev-dist
 node_modules
 docs/design
 package-lock.json
+
+# Google Search Console verification: must stay exactly as Google issued it
+public/google*.html
