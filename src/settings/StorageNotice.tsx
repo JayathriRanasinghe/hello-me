@@ -56,7 +56,7 @@ export function StorageNotice() {
               setHidden(true)
               showSettings()
             }}
-            className="min-h-11 cursor-pointer rounded-full bg-forest px-5 text-sm font-semibold text-cream hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            className="min-h-11 cursor-pointer rounded-full bg-button px-5 text-sm font-semibold text-button-text hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           >
             Sign in
           </button>

@@ -42,7 +42,7 @@ export function SyncSection() {
           onClick={signIn}
           disabled={busy}
           aria-busy={busy}
-          className={`${button} mt-3 bg-forest text-cream hover:brightness-125`}
+          className={`${button} mt-3 bg-button text-button-text hover:brightness-125`}
         >
           <GoogleMark />
           {busy ? 'Signing in…' : 'Sign in with Google'}
@@ -90,7 +90,7 @@ export function SyncSection() {
             type="button"
             onClick={() => void syncNow()}
             disabled={busy}
-            className={`${button} bg-forest text-cream hover:brightness-125`}
+            className={`${button} bg-button text-button-text hover:brightness-125`}
           >
             {busy ? 'Syncing…' : 'Sync now'}
           </button>

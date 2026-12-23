@@ -55,6 +55,9 @@
   --color-line-strong: #6e6553;
   --color-curl: #3a372f;
   --color-leaf: #2e2c27;
+  /* the deep cover accent vanishes on night paper: fill buttons with the cover colour instead */
+  --color-button: var(--color-sage);
+  --color-button-text: var(--color-forest);
 
   --color-diary: #8fbbd8;
   --color-gratitude: #eb93a6;
@@ -87,5 +90,7 @@
   --color-line: #e1d2b0;
   --color-line-strong: #b7a47e;
   --color-calendar: #2f7a5a;
+  --color-button: var(--color-forest);
+  --color-button-text: var(--color-cream);
   color: var(--color-ink);
 }

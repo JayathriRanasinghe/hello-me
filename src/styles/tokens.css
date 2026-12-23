@@ -33,6 +33,9 @@
   --color-line-strong: #b7a47e;
   --color-curl: #e6dcc4;
   --color-leaf: #f6f0e2;
+  /* filled buttons on paper */
+  --color-button: var(--color-forest);
+  --color-button-text: var(--color-cream);
 
   /* section accents (text on paper, all ≥ 4.5:1) */
   --color-diary: #3e6e8e;

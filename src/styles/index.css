@@ -26,6 +26,12 @@ body {
   background-size: 100% 36px;
 }
 
+/* A slim scrollbar in the paper's colours for scrolling panels (Settings). */
+.settings-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
