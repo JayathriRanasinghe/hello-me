@@ -41,6 +41,21 @@ export function BookShell() {
   const narrow = useNarrowBook()
   const turn = useBookStore((s) => s.turn)
 
+  // The tab title names the page; only the cover is for search engines (the rest is each person's own journal).
+  useEffect(() => {
+    const cover = pathname === '/'
+    document.title = cover
+      ? 'Hello, Me · A free diary and gratitude journal'
+      : `${locationLabel(pathname, today())} · Hello, Me`
+    let robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]')
+    if (!robots) {
+      robots = document.createElement('meta')
+      robots.name = 'robots'
+      document.head.append(robots)
+    }
+    robots.content = cover ? 'index, follow' : 'noindex, follow'
+  }, [pathname])
+
   // Arriving on a new page: show its left half, or its right half when turning backwards.
   const lastPath = useRef(pathname)
   useLayoutEffect(() => {

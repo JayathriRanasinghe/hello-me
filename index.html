@@ -5,15 +5,52 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#1e3324" />
+    <title>Hello, Me · A free diary and gratitude journal</title>
     <meta
       name="description"
-      content="A diary and gratitude journal that feels like a real book. Your entries stay in your own Google Drive."
+      content="A free diary and gratitude journal that feels like a real book. Write a little each day, pin dreams on a vision board, and write letters to your future self. Private, no ads, open source."
     />
-    <title>Hello, Me</title>
+    <link rel="canonical" href="https://hello-me-journal.vercel.app/" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hello, Me" />
+    <meta property="og:title" content="Hello, Me · A free diary and gratitude journal" />
+    <meta
+      property="og:description"
+      content="A journal that feels like a real book. Small things, written down: a diary page, three good things, a vision board and letters to your future self."
+    />
+    <meta property="og:url" content="https://hello-me-journal.vercel.app/" />
+    <meta property="og:image" content="https://hello-me-journal.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Hello, Me open on a diary page and a gratitude page" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Hello, Me",
+        "url": "https://hello-me-journal.vercel.app/",
+        "description": "A free diary and gratitude journal that feels like a real book.",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Any (web browser)",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "license": "https://opensource.org/licenses/MIT"
+      }
+    </script>
     <script src="/theme-init.js"></script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <h1>Hello, Me: a free diary and gratitude journal</h1>
+      <p>
+        A journal that feels like a real book: a diary page and three good things for each day, a vision board
+        for the year, and letters to your past and future self. Your journal stays on your device, or in your
+        own Google Drive if you choose. No ads, no tracking, open source. Hello, Me needs JavaScript to run.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
