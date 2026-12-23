@@ -47,6 +47,24 @@ function letter(id: string, body: string, updatedAt: string): Letter {
 }
 
 describe('syncOnce', () => {
+  it('ignores unreadable remote records and pulls future timestamps back to now', async () => {
+    const drive = new FakeDrive()
+    drive.put('days-2026-12.json', {
+      version: 1,
+      records: [
+        { ...day('2026-12-01', 'ok', '2026-12-01T10:00:00Z') },
+        { ...day('2026-12-02', 'broken', '2026-12-01T10:00:00Z'), entry: { not: 'text' } },
+        day('2026-12-03', 'from the future', '2099-01-01T00:00:00Z'),
+      ],
+    })
+    const a = device()
+    const now = new Date('2026-12-23T10:00:00Z')
+    await syncOnce({ db: a, drive: drive.client(), now: () => now })
+    expect((await a.days.get('2026-12-01'))?.entry).toBe('ok')
+    expect(await a.days.get('2026-12-02')).toBeUndefined()
+    expect((await a.days.get('2026-12-03'))?.updatedAt).toBe(now.toISOString())
+  })
+
   it('uploads local records into month files and the fixed files', async () => {
     const drive = new FakeDrive()
     const a = device()

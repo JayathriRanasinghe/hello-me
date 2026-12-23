@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { THEMES, useAppearance, type ColorMode } from './appearance'
 import { useSettingsPanel } from './panelStore'
+import { BackupSection } from './BackupSection'
+import { DeviceSection } from './DeviceSection'
 import { SyncSection } from './SyncSection'
 
 const MODES: { id: ColorMode; label: string }[] = [
@@ -146,6 +148,8 @@ export function SettingsPanel() {
         <p className="mt-3 text-xs text-muted">Appearance is saved on this device only.</p>
 
         <SyncSection />
+        <BackupSection />
+        <DeviceSection />
 
         <p className="mt-6 border-t border-line pt-4 text-sm text-muted">
           <a

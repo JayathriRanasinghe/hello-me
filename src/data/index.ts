@@ -11,3 +11,14 @@ export { onLocalChange } from './changes'
 export { exportAll, exportMarkdown, isSealed } from './export'
 export type { JournalExport, ExportOptions } from './export'
 export { DataValidationError, VISION_CATEGORIES, MAX_TAGS, MAX_TAG_LENGTH } from './validate'
+export {
+  downloadBackup,
+  downloadMarkdown,
+  restoreBackup,
+  eraseThisDevice,
+  requestPersistentStorage,
+  BackupError,
+  MAX_BACKUP_BYTES,
+} from './backup'
+export type { RestoreResult } from './backup'
+export { sanitizeRecord } from './records'

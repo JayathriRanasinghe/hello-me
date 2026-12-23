@@ -11,6 +11,7 @@
 import type { Table } from 'dexie'
 import type { HelloMeDB } from '@/data/db'
 import type { Syncable } from '@/data'
+import { sanitizeRecord, type RecordKind } from '@/data/records'
 import type { DriveClient, DriveFile } from './driveClient'
 import { instant, mergeRecords } from './merge'
 
@@ -66,6 +67,7 @@ type SyncTable = Table<Syncable, string>
 
 interface Group {
   fileName: string
+  kind: RecordKind
   table: SyncTable
   keyOf: (record: Syncable) => string
   readLocal: () => Promise<Syncable[]>
@@ -79,17 +81,18 @@ function groupsFor(db: HelloMeDB, months: Iterable<string>): Group[] {
   const days = db.days as unknown as SyncTable
   const groups: Group[] = [...months].sort().map((month) => ({
     fileName: monthFileName(month),
+    kind: 'day' as const,
     table: days,
     keyOf: key('date'),
     readLocal: () => days.where('date').startsWith(`${month}-`).toArray(),
   }))
-  for (const [fileName, table, field] of [
-    ['vision.json', db.vision, 'id'],
-    ['letters.json', db.letters, 'id'],
-    ['settings.json', db.settings, 'id'],
+  for (const [fileName, kind, table, field] of [
+    ['vision.json', 'vision', db.vision, 'id'],
+    ['letters.json', 'letter', db.letters, 'id'],
+    ['settings.json', 'settings', db.settings, 'id'],
   ] as const) {
     const t = table as unknown as SyncTable
-    groups.push({ fileName, table: t, keyOf: key(field), readLocal: () => t.toArray() })
+    groups.push({ fileName, kind, table: t, keyOf: key(field), readLocal: () => t.toArray() })
   }
   return groups
 }
@@ -110,7 +113,8 @@ function isRecord(value: unknown, keyField: (r: Syncable) => string): value is S
   return k !== 'undefined' && k !== 'null' && k !== ''
 }
 
-function parseBody(body: unknown, group: Group): Syncable[] {
+/** The file's records that pass the same checks as a local save (see data/records.ts); the rest are ignored. */
+function parseBody(body: unknown, group: Group, nowMs: number): Syncable[] {
   if (!body || typeof body !== 'object') throw new SyncFormatError(`${group.fileName} is not a JSON object`)
   const { version, records } = body as Partial<DriveFileBody>
   if (typeof version !== 'number' || version > FILE_FORMAT_VERSION) {
@@ -119,7 +123,14 @@ function parseBody(body: unknown, group: Group): Syncable[] {
     )
   }
   if (!Array.isArray(records)) throw new SyncFormatError(`${group.fileName} has no records list`)
-  return records.filter((r): r is Syncable => isRecord(r, group.keyOf))
+  const out: Syncable[] = []
+  for (const raw of records) {
+    if (!isRecord(raw, group.keyOf)) continue
+    const record = sanitizeRecord(group.kind, raw, nowMs)
+    if (record) out.push(record)
+    else console.warn(`Ignored a record in ${group.fileName} that could not be read`)
+  }
+  return out
 }
 
 async function readMeta<T>(db: HelloMeDB, k: string, fallback: T): Promise<T> {
@@ -196,7 +207,7 @@ export async function syncOnce({ db, drive, now = () => new Date() }: SyncDeps):
 
     let remote: Syncable[] = []
     for (const f of main ? [main, ...duplicates] : []) {
-      remote = remote.concat(parseBody(await drive.downloadJson(f.id), group))
+      remote = remote.concat(parseBody(await drive.downloadJson(f.id), group, now().getTime()))
     }
 
     const { merged, toWriteLocal, changedRemote } = mergeRecords(local, remote, group.keyOf)

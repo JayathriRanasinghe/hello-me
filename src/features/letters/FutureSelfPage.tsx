@@ -55,7 +55,8 @@ export function FutureSelfPage({ letters }: { letters: Letter[] | undefined }) {
               </>
             ) : (
               <p className="text-center font-sans text-sm text-muted">
-                No sealed letters yet. Write one now and it stays closed until the day you choose.
+                No sealed letters yet. Write one now and the book keeps it out of sight until the day you
+                choose.
               </p>
             )}
 
@@ -160,7 +161,7 @@ function FutureLetterEditor({ onDone }: { onDone: () => void }) {
       </div>
       <p id={hintId} className="shrink-0 font-sans text-[13px] text-muted @max-[27rem]/page:text-sm">
         {isValidOpensOn(opensOn, now)
-          ? `Once sealed, you can't read it again until ${longDate(opensOn)}.`
+          ? `Once sealed, the book keeps it out of sight until ${longDate(opensOn)}. It's tucked away, not locked: it's saved like the rest of your journal.`
           : 'Pick a day from tomorrow on.'}
       </p>
       <div className="flex shrink-0 flex-wrap gap-3">

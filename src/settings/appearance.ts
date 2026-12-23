@@ -22,7 +22,7 @@ export interface Appearance {
   mode: ColorMode
 }
 
-/** Must match the key read by the inline script in index.html. */
+/** Must match the key read by public/theme-init.js. */
 export const APPEARANCE_KEY = 'hello-me:appearance'
 export const DEFAULT_APPEARANCE: Appearance = { theme: 'sage', mode: 'system' }
 

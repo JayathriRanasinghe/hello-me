@@ -10,20 +10,7 @@
       content="A diary and gratitude journal that feels like a real book. Your entries stay in your own Google Drive."
     />
     <title>Hello, Me</title>
-    <script>
-      // Apply the saved theme and light/dark mode before the first paint (see src/settings/appearance.ts).
-      try {
-        var a = JSON.parse(localStorage.getItem('hello-me:appearance') || '{}')
-        var m =
-          a.mode === 'light' || a.mode === 'dark'
-            ? a.mode
-            : matchMedia('(prefers-color-scheme: dark)').matches
-              ? 'dark'
-              : 'light'
-        document.documentElement.dataset.theme = typeof a.theme === 'string' ? a.theme : 'sage'
-        document.documentElement.dataset.mode = m
-      } catch (e) {}
-    </script>
+    <script src="/theme-init.js"></script>
   </head>
   <body>
     <div id="root"></div>
