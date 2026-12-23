@@ -6,7 +6,14 @@ export * from './models'
 export { db } from './db'
 export { dayRepo, visionRepo, letterRepo, settingsRepo, emptyDayPage, DEFAULT_SETTINGS } from './repositories'
 export type { VisionItemDraft, LetterDraft, SettingsPatch } from './repositories'
-export { useDayPage, useMonthDays, useVisionItems, useLetters, useSettings } from './hooks'
+export {
+  useDayPage,
+  useMonthDays,
+  useVisionItems,
+  useLetters,
+  useSettings,
+  useGoodThingsBefore,
+} from './hooks'
 export { onLocalChange } from './changes'
 export { exportAll, exportMarkdown, isSealed } from './export'
 export type { JournalExport, ExportOptions } from './export'

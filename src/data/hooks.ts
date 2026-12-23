@@ -19,6 +19,21 @@ export function useDayPage(date: ISODate): DayPage | undefined {
   return page?.date === date ? page : undefined
 }
 
+/**
+ * Good things from days before `date`, newest first; only queried while `enabled`
+ * (an empty list otherwise), so ordinary days don't pay for it.
+ */
+export function useGoodThingsBefore(
+  date: ISODate,
+  enabled: boolean,
+): { date: ISODate; text: string }[] | undefined {
+  const result = useLiveQuery(
+    async () => ({ key: date + enabled, items: enabled ? await dayRepo.goodThingsBefore(date) : [] }),
+    [date, enabled],
+  )
+  return result?.key === date + enabled ? result.items : undefined
+}
+
 /** Not-deleted pages of a month, ascending by date. */
 export function useMonthDays(month: ISOMonth): DayPage[] | undefined {
   const result = useLiveQuery(async () => ({ month, days: await dayRepo.listMonth(month) }), [month])

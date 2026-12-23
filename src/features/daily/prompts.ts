@@ -74,7 +74,7 @@ export const PROMPTS: readonly string[] = [
 ]
 
 /** Whole days since 1970-01-01 for a 'YYYY-MM-DD' date. */
-function dayNumber(date: ISODate): number {
+export function dayNumber(date: ISODate): number {
   const [y, m, d] = date.split('-').map(Number)
   return Math.floor(Date.UTC(y, m - 1, d) / 86_400_000)
 }

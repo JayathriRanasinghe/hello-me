@@ -143,6 +143,24 @@ export const dayRepo = {
     )
   },
 
+  /**
+   * Good things written on days before `date`, newest first (at most `limit`), as { date, text }.
+   * Used to show someone one of their own good days when today is hard.
+   */
+  goodThingsBefore: async (date: ISODate, limit = 200): Promise<{ date: ISODate; text: string }[]> => {
+    const days = await db.days.where('date').below(checkDate(date)).reverse().toArray()
+    const out: { date: ISODate; text: string }[] = []
+    for (const d of days) {
+      if (d.deleted) continue
+      for (const g of d.grateful) {
+        const text = g.trim()
+        if (text) out.push({ date: d.date, text })
+        if (out.length >= limit) return out
+      }
+    }
+    return out
+  },
+
   /** Not-deleted pages of a month, sorted by date ascending. */
   listMonth: async (month: ISOMonth): Promise<DayPage[]> => {
     if (!isValidMonth(month)) throw new DataValidationError(`month must be YYYY-MM, got ${String(month)}`)

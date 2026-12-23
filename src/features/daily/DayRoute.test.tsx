@@ -3,13 +3,22 @@ import { MemoryRouter, Route, Routes } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { DayPage } from '@/data'
 
-const state = vi.hoisted(() => ({ page: undefined as DayPage | undefined, update: vi.fn() }))
+const state = vi.hoisted(() => ({
+  page: undefined as DayPage | undefined,
+  update: vi.fn(),
+  goods: [] as { date: string; text: string }[],
+  letters: [] as unknown[],
+}))
 
 vi.mock('@/data', async () => {
   const repos = await import('@/data/repositories')
   return {
     emptyDayPage: repos.emptyDayPage,
     useDayPage: () => state.page,
+    useGoodThingsBefore: (_date: string, enabled: boolean) => (enabled ? state.goods : []),
+    useLetters: () => state.letters,
+    isSealed: (l: { kind: string; opensOn: string | null }, on: string) =>
+      l.kind === 'future' && !!l.opensOn && l.opensOn > on,
     dayRepo: { update: (...args: unknown[]) => state.update(...args) },
   }
 })
@@ -31,6 +40,7 @@ vi.mock('@/book', () => ({
 
 import { emptyDayPage } from '@/data/repositories'
 import { DayRoute } from './index'
+import { hardPromptFor } from './hardDay'
 import { promptFor } from './prompts'
 
 function renderAt(path: string) {
@@ -143,5 +153,48 @@ describe('DayRoute', () => {
     view.unmount()
     await act(async () => {})
     expect(state.update).toHaveBeenCalledWith('2026-12-17', { weather: 'Humid' })
+  })
+
+  describe('on a hard day (the lowest mood)', () => {
+    it('asks less: a gentle note, a gentler prompt, one of their good days and a letter', () => {
+      state.page = { ...emptyDayPage('2026-12-10'), mood: 1, updatedAt: 'x' }
+      state.goods = [{ date: '2026-11-02', text: 'Kiribath with the family' }]
+      state.letters = [
+        { id: 'l1', kind: 'past', title: 'To me', body: 'hi', writtenOn: '2026-01-01', opensOn: null },
+      ]
+      renderAt('/day/2026-12-10')
+      expect(screen.getByText("Some days, one is enough. Or none. That's okay too.")).toBeInTheDocument()
+      expect(screen.getByText(hardPromptFor('2026-12-10'))).toBeInTheDocument()
+      expect(screen.getByText('Kiribath with the family')).toBeInTheDocument()
+      expect(screen.getByRole('link', { name: 'Read it' })).toHaveAttribute('href', '/letters')
+    })
+
+    it('says it counts once something is written', () => {
+      state.page = { ...emptyDayPage('2026-12-10'), mood: 1, entry: 'Rough one.', updatedAt: 'x' }
+      state.goods = []
+      state.letters = []
+      renderAt('/day/2026-12-10')
+      expect(screen.getByText('You wrote it down. That counts. Tomorrow is a new page.')).toBeInTheDocument()
+      expect(screen.queryByRole('link', { name: 'Read it' })).not.toBeInTheDocument()
+    })
+
+    it('offers no sealed letter, and changes nothing on an ordinary day', () => {
+      state.page = { ...emptyDayPage('2026-12-10'), mood: 3, updatedAt: 'x' }
+      state.goods = [{ date: '2026-11-02', text: 'Kiribath with the family' }]
+      state.letters = [
+        {
+          id: 'l2',
+          kind: 'future',
+          title: 'Later',
+          body: 'x',
+          writtenOn: '2026-01-01',
+          opensOn: '2027-12-31',
+        },
+      ]
+      renderAt('/day/2026-12-10')
+      expect(screen.queryByText(/one is enough/)).not.toBeInTheDocument()
+      expect(screen.getByText(promptFor('2026-12-10'))).toBeInTheDocument()
+      expect(screen.queryByText('Kiribath with the family')).not.toBeInTheDocument()
+    })
   })
 })

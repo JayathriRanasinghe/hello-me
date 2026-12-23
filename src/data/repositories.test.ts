@@ -102,6 +102,19 @@ describe('dayRepo', () => {
   })
 })
 
+describe('dayRepo.goodThingsBefore', () => {
+  it('lists earlier good things, newest first, skipping empty lines and later days', async () => {
+    await dayRepo.save({ ...page('2026-12-01'), grateful: ['tea', ' ', 'rain'] })
+    await dayRepo.save({ ...page('2026-12-05'), grateful: ['a call', '', ''] })
+    await dayRepo.save({ ...page('2026-12-09'), grateful: ['too late', '', ''] })
+    expect(await dayRepo.goodThingsBefore('2026-12-09')).toEqual([
+      { date: '2026-12-05', text: 'a call' },
+      { date: '2026-12-01', text: 'tea' },
+      { date: '2026-12-01', text: 'rain' },
+    ])
+  })
+})
+
 describe('visionRepo', () => {
   it('marks a dream done and keeps it done through later edits', async () => {
     const a = await visionRepo.save({ year: 2027, category: 'travel', text: 'Ella', photoId: null })
