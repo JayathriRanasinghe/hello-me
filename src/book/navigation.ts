@@ -188,7 +188,7 @@ export function locationLabel(pathname: string, todayDate: ISODate): string {
     case 'good-things':
       return `Good things · ${monthLabel(place.month, todayDate)}`
     case 'calendar':
-      return `Poya & days · ${monthLabel(place.month, todayDate)}`
+      return `Holidays · ${monthLabel(place.month, todayDate)}`
   }
 }
 

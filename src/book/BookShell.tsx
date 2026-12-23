@@ -2,6 +2,7 @@ import { useEffect, useEffectEvent, useLayoutEffect, useRef, type MouseEvent, ty
 import { Link, Outlet, useLocation, useNavigate } from 'react-router'
 import { AccountMenu } from '@/auth'
 import { today } from '@/lib/dates'
+import { GearIcon, useSettingsPanel } from '@/settings'
 import {
   FLIP_END_MS,
   FLIP_MID_MS,
@@ -69,7 +70,7 @@ export function BookShell() {
     if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
     const vertical = narrow && (e.key === 'ArrowUp' || e.key === 'ArrowDown')
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && !vertical) return
-    if (isEditable(e.target)) return
+    if (isEditable(e.target) || useSettingsPanel.getState().open) return
     const dir = e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? 'prev' : 'next'
     // Up/Down still scroll a focused list that has room to scroll.
     if (vertical && scrollWins(dir, scrollRoom(e.target, null))) return
@@ -149,11 +150,12 @@ function DesktopBook({ nav, pathname, turn, goHome }: BookViewProps) {
           <button
             type="button"
             onClick={() => nav.goTo('/today')}
-            className="flex h-11 items-center gap-2 rounded-full bg-sage px-4 text-[15px] font-semibold text-forest hover:bg-[#c6d6c2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-desk-text sm:px-[22px]"
+            className="flex h-11 items-center gap-2 rounded-full bg-sage px-4 text-[15px] font-semibold text-forest hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-desk-text sm:px-[22px]"
           >
             <PencilIcon />
             Write today
           </button>
+          <SettingsButton />
           <AccountMenu />
         </div>
       </header>
@@ -250,10 +252,11 @@ function NotepadBook({ nav, pathname, turn, goHome }: BookViewProps) {
             aria-label="Write today"
             title="Write today"
             onClick={() => nav.goTo('/today')}
-            className="flex size-11 items-center justify-center rounded-full bg-sage text-forest hover:bg-[#c6d6c2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-desk-text"
+            className="flex size-11 items-center justify-center rounded-full bg-sage text-forest hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-desk-text"
           >
             <PencilIcon />
           </button>
+          {isCover && <SettingsButton />}
           <AccountMenu />
         </div>
       </header>
@@ -316,5 +319,21 @@ function PencilIcon() {
       <path d="M12 20h9" />
       <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
     </svg>
+  )
+}
+
+/** Opens the settings panel (desktop header; on phones it lives in the bottom bar). */
+function SettingsButton() {
+  const show = useSettingsPanel((s) => s.show)
+  return (
+    <button
+      type="button"
+      aria-label="Settings"
+      title="Settings"
+      onClick={show}
+      className="grid size-11 cursor-pointer place-items-center rounded-full text-desk-text hover:bg-desk-text/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-desk-text"
+    >
+      <GearIcon />
+    </button>
   )
 }

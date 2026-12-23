@@ -68,7 +68,7 @@ export function DreamEditor({ initial, onSave, onCancel, onDelete }: DreamEditor
           ref={firstField}
           value={category}
           onChange={(e) => setCategory(e.target.value as VisionCategory)}
-          className="min-h-11 rounded border border-[#b7a47e] bg-paper px-3 font-sans text-[15px] text-ink"
+          className="min-h-11 rounded border border-line-strong bg-paper px-3 font-sans text-[15px] text-ink"
         >
           {CATEGORIES.map((c) => (
             <option key={c} value={c}>
@@ -93,7 +93,7 @@ export function DreamEditor({ initial, onSave, onCancel, onDelete }: DreamEditor
           required
           placeholder="See the sunrise from the top of Sigiriya"
           onChange={(e) => setText(e.target.value)}
-          className="resize-none rounded border border-[#b7a47e] bg-paper/80 px-3 py-1 font-hand text-[28px] @max-[27rem]/page:text-[24px] leading-[1.15] text-ink placeholder:text-muted"
+          className="resize-none rounded border border-line-strong bg-paper/80 px-3 py-1 font-hand text-[28px] @max-[27rem]/page:text-[24px] leading-[1.15] text-ink placeholder:text-muted"
         />
         <span className="self-end font-sans text-xs text-muted" aria-live="polite">
           {text.length}/{MAX_DREAM_LENGTH}
@@ -134,7 +134,7 @@ export function DreamEditor({ initial, onSave, onCancel, onDelete }: DreamEditor
             <button
               type="button"
               onClick={() => setConfirmDelete(true)}
-              className={`${button} ml-auto bg-transparent text-[#8E3046] underline underline-offset-4`}
+              className={`${button} ml-auto bg-transparent text-danger underline underline-offset-4`}
             >
               Delete
             </button>

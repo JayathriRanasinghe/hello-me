@@ -66,7 +66,7 @@ export function Bookplate({ year }: { year: string }) {
             pending.current = null
           }
         }}
-        className="min-h-12 w-full border-0 border-b border-[#b7a47e] bg-transparent pb-1 text-center font-hand text-[38px] text-ink @max-[27rem]/page:text-[32px] outline-none placeholder:text-muted focus-visible:border-ink focus-visible:bg-cream/50"
+        className="min-h-12 w-full border-0 border-b border-line-strong bg-transparent pb-1 text-center font-hand text-[38px] text-ink @max-[27rem]/page:text-[32px] outline-none placeholder:text-muted focus-visible:border-ink focus-visible:bg-chip/50"
       />
       <p className="font-serif text-[17px] text-muted">Begun in {year}</p>
     </div>

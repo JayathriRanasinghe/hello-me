@@ -60,7 +60,7 @@ export function JarPage({ monthWord, summary, picked, onPick }: JarPageProps) {
               {summary.count === 1 ? 'good thing' : 'good things'} in the jar this month
             </div>
           </div>
-          <dl className="grid grid-cols-3 gap-3 self-stretch border-y border-[#E1D2B0] py-3 text-center @max-sm/page:grid-cols-1 @max-sm/page:gap-1.5 @max-sm/page:py-2 @max-sm/page:text-left">
+          <dl className="grid grid-cols-3 gap-3 self-stretch border-y border-line py-3 text-center @max-sm/page:grid-cols-1 @max-sm/page:gap-1.5 @max-sm/page:py-2 @max-sm/page:text-left">
             <Stat label="Most thanked" value={summary.mostThanked ?? '—'} />
             <Stat
               label="Brightest day"
@@ -71,7 +71,7 @@ export function JarPage({ monthWord, summary, picked, onPick }: JarPageProps) {
           <button
             type="button"
             onClick={onPick}
-            className="h-11 shrink-0 cursor-pointer rounded-full border-[1.5px] border-gratitude bg-transparent px-[22px] text-sm font-semibold text-[#8E3046] hover:bg-tab-gratitude/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gratitude"
+            className="h-11 shrink-0 cursor-pointer rounded-full border-[1.5px] border-gratitude bg-transparent px-[22px] text-sm font-semibold text-danger hover:bg-tab-gratitude/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gratitude"
           >
             {picked ? 'Pick another memory' : 'Pick a memory from the jar'}
           </button>
@@ -81,7 +81,7 @@ export function JarPage({ monthWord, summary, picked, onPick }: JarPageProps) {
       <div aria-live="polite" className="w-full max-w-[380px] shrink-0">
         {picked && (
           <div className="rotate-[-1deg] bg-tab-gratitude px-4 py-2.5 shadow-[0_4px_10px_rgba(0,0,0,.15)] ring-2 ring-gratitude/60">
-            <div className="text-xs font-semibold tracking-[.12em] text-[#5A4632] uppercase">
+            <div className="text-xs font-semibold tracking-[.12em] text-label uppercase">
               <span className="sr-only">Unfolded from the jar: </span>
               {dayAndMonth(picked.date)}
             </div>

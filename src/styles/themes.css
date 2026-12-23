@@ -1,0 +1,72 @@
+/*
+ * Themes and dark mode. The app sets two attributes on <html>:
+ *   data-theme = sage | ocean | blush | sunrise | lavender   (cover cloth, ribbon, desk)
+ *   data-mode  = light | dark                                (the paper and the ink on it)
+ * Tailwind utilities read the --color-* variables, so overriding them here restyles everything.
+ * The names are historical: --color-sage is "the cover colour", --color-forest "the deep accent",
+ * --color-cream "the light chrome colour". Sage is the default and lives in tokens.css.
+ */
+
+:root[data-theme='ocean'] {
+  --color-sage: #a9c4d6;
+  --color-forest: #17324a;
+  --color-cream: #e8eef0;
+  --color-desk: #1f272e;
+}
+
+:root[data-theme='blush'] {
+  --color-sage: #e6bfc2;
+  --color-forest: #4a1d2a;
+  --color-cream: #f7e9e2;
+  --color-desk: #2b2325;
+}
+
+:root[data-theme='sunrise'] {
+  --color-sage: #f0c58a;
+  --color-forest: #4a2810;
+  --color-cream: #fbefd5;
+  --color-desk: #2b251f;
+}
+
+:root[data-theme='lavender'] {
+  --color-sage: #c9c0e4;
+  --color-forest: #2c2452;
+  --color-cream: #efeaf6;
+  --color-desk: #24222d;
+}
+
+/* Dark mode: night paper with light ink. Accents get lighter so they stay readable on it. */
+:root[data-mode='dark'] {
+  color-scheme: dark;
+  --color-desk: color-mix(in oklab, var(--color-forest) 25%, #0e0f0e);
+  --color-paper: #262521;
+  --color-paper-edge: #34322c;
+  --color-paper-edge-2: #423e35;
+  --color-rule: #4a4438;
+  --color-ink: #ece5d4;
+  --color-muted: #bdb09a;
+  --color-chip: #3a372f;
+  --color-sticky: #4f4626;
+
+  --color-label: #cdbf9f;
+  --color-prompt: #e3b46a;
+  --color-danger: #f0a1b2;
+  --color-line: #423e35;
+  --color-line-strong: #6e6553;
+  --color-curl: #3a372f;
+  --color-leaf: #2e2c27;
+
+  --color-diary: #8fbbd8;
+  --color-gratitude: #eb93a6;
+  --color-vision: #e4ab5c;
+  --color-letters: #b9abe2;
+  --color-calendar: #7fc7a2;
+  --color-poya: #ecae55;
+
+  --color-tab-diary: #2f4552;
+  --color-tab-gratitude: #51303a;
+  --color-tab-vision: #51401f;
+  --color-tab-letters: #3c3555;
+  --color-tab-calendar: #2b4739;
+  --color-poya-fill: #7a5a22;
+}

@@ -42,7 +42,7 @@ export function PastSelfPage({ letters }: { letters: Letter[] | undefined }) {
                 id={selectId}
                 value={shown.id}
                 onChange={(e) => setSelectedId(e.target.value)}
-                className="min-h-11 w-0 min-w-0 grow rounded border border-[#b7a47e] bg-paper px-2 font-sans text-sm text-ink"
+                className="min-h-11 w-0 min-w-0 grow rounded border border-line-strong bg-paper px-2 font-sans text-sm text-ink"
               >
                 {past.map((l) => (
                   <option key={l.id} value={l.id}>
@@ -119,7 +119,7 @@ function PastLetterEditor({ letter, onDone }: { letter?: Letter; onDone: (savedI
         maxLength={60}
         placeholder={`To me, in ${year - 5}`}
         onChange={(e) => setTitle(e.target.value)}
-        className="min-h-11 w-full min-w-0 shrink-0 rounded border border-[#b7a47e] bg-transparent px-3 font-serif text-lg text-ink italic placeholder:text-muted"
+        className="min-h-11 w-full min-w-0 shrink-0 rounded border border-line-strong bg-transparent px-3 font-serif text-lg text-ink italic placeholder:text-muted"
       />
       <label htmlFor={bodyId} className="sr-only">
         Letter
@@ -128,7 +128,7 @@ function PastLetterEditor({ letter, onDone }: { letter?: Letter; onDone: (savedI
         id={bodyId}
         value={body}
         onChange={(e) => setBody(e.target.value)}
-        className={`${ruledText} resize-none border-0 bg-transparent px-1 outline-none focus-visible:bg-cream/30`}
+        className={`${ruledText} resize-none border-0 bg-transparent px-1 outline-none focus-visible:bg-chip/30`}
       />
       <div className="flex shrink-0 flex-wrap gap-3">
         <button type="button" onClick={save} disabled={!body.trim()} className={primaryButton}>

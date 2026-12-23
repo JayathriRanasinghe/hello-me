@@ -54,8 +54,8 @@ export function sectionTabs(todayDate: ISODate): SectionTab[] {
       fill: 'bg-tab-gratitude',
     },
     {
-      label: 'Poya & days',
-      shortLabel: 'Poya',
+      label: 'Holidays',
+      shortLabel: 'Holidays',
       icon: 'poya',
       to: paths.calendar(month),
       sections: ['calendar'],

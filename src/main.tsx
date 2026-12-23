@@ -8,12 +8,16 @@ import '@fontsource/caveat/400.css'
 import '@fontsource/caveat/600.css'
 import './styles/index.css'
 import { router } from './app/router'
+import { SettingsPanel, startAppearance } from './settings'
 import { SyncProvider } from './sync'
+
+startAppearance()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <SyncProvider>
       <RouterProvider router={router} />
+      <SettingsPanel />
     </SyncProvider>
   </StrictMode>,
 )

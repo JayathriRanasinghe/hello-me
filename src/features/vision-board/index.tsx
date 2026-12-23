@@ -112,7 +112,7 @@ function VisionBoard({ year }: { year: number }) {
                 <button
                   type="button"
                   onClick={() => setEditing({ kind: 'new' })}
-                  className="flex h-[92px] shrink-0 cursor-pointer items-center @max-[27rem]/page:h-[72px] justify-center gap-2.5 rounded-md border-2 border-dashed border-[#b7a47e] bg-transparent font-sans text-[15px] font-semibold text-muted hover:bg-cream/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                  className="flex h-[92px] shrink-0 cursor-pointer items-center @max-[27rem]/page:h-[72px] justify-center gap-2.5 rounded-md border-2 border-dashed border-line-strong bg-transparent font-sans text-[15px] font-semibold text-muted hover:bg-chip/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                 >
                   <svg
                     width="20"

@@ -25,7 +25,7 @@ export function ContentsRoute() {
             <h2 className="text-center font-serif text-[38px] font-semibold @max-[27rem]/page:text-[30px]">
               Contents
             </h2>
-            <div aria-hidden="true" className="mx-auto -mt-1.5 mb-1.5 h-px w-[60px] bg-[#b7a47e]" />
+            <div aria-hidden="true" className="mx-auto -mt-1.5 mb-1.5 h-px w-[60px] bg-line-strong" />
             <nav aria-label="Contents">
               <ul className="flex flex-col gap-[22px] @max-[27rem]/page:gap-2">
                 {entries.map((e) => (
@@ -41,7 +41,7 @@ export function ContentsRoute() {
                       </span>
                       <span
                         aria-hidden="true"
-                        className="min-w-4 grow -translate-y-1.5 border-b-2 border-dotted border-[#b7a47e]"
+                        className="min-w-4 grow -translate-y-1.5 border-b-2 border-dotted border-line-strong"
                       />
                       <span className="shrink-0 text-[22px] text-muted italic @max-[27rem]/page:text-[20px]">
                         {e.page}

@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './tokens.css';
+@import './themes.css';
 
 html,
 body,
@@ -17,7 +18,11 @@ body {
 
 /* Ruled notebook lines for handwritten blocks: pair with leading-[36px]. */
 .ruled {
-  background-image: linear-gradient(to bottom, transparent 35px, rgb(62 110 142 / 0.22) 35px);
+  background-image: linear-gradient(
+    to bottom,
+    transparent 35px,
+    color-mix(in srgb, var(--color-diary) 22%, transparent) 35px
+  );
   background-size: 100% 36px;
 }
 

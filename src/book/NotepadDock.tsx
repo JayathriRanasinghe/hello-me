@@ -1,11 +1,18 @@
 import type { MouseEvent } from 'react'
 import { Link } from 'react-router'
 import { today } from '@/lib/dates'
+import { GearIcon, useSettingsPanel } from '@/settings'
 import type { BookNav } from './navigation'
 import { sectionTabs, type Section, type SectionTab } from './sections'
 
+// Real buttons, not faint text: an outlined "Previous" and a filled "Next" so both read at a glance.
 const turnClass =
-  'notepad-turn flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-desk-text transition-colors hover:bg-desk-text/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-desk-text disabled:cursor-default disabled:opacity-35 disabled:hover:bg-transparent'
+  'notepad-turn flex h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-desk-text disabled:cursor-default disabled:opacity-35'
+const prevClass = `${turnClass} border border-desk-text/45 bg-desk-text/10 text-desk-text hover:bg-desk-text/20 disabled:hover:bg-desk-text/10`
+const nextClass = `${turnClass} bg-sage text-forest shadow-[0_2px_6px_rgb(0_0_0/.3)] hover:brightness-105 disabled:shadow-none`
+
+const tabClass =
+  'group flex min-h-14 w-full cursor-pointer flex-col items-center justify-center gap-0.5 rounded-xl px-0.5 py-1 text-[11px] leading-tight font-semibold transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-desk-text'
 
 interface NotepadDockProps {
   nav: BookNav
@@ -15,7 +22,7 @@ interface NotepadDockProps {
 }
 
 /**
- * Notepad mode's bottom bar: "↑ Previous · where you are · Next ↓" over five section buttons.
+ * Notepad mode's bottom bar: "↑ Previous · where you are · Next ↓" over the section buttons and Settings.
  * On short (landscape) screens it folds into one row: previous, sections, next.
  */
 export function NotepadDock({ nav, where, section }: NotepadDockProps) {
@@ -25,13 +32,15 @@ export function NotepadDock({ nav, where, section }: NotepadDockProps) {
     nav.goTo(to)
   }
 
+  const showSettings = useSettingsPanel((s) => s.show)
+
   return (
-    <div className="notepad-dock shrink-0 border-t border-desk-text/10 bg-[#1f2420]">
-      <div className="notepad-controls flex h-11 items-center gap-1 px-2">
+    <div className="notepad-dock shrink-0 border-t border-desk-text/15 bg-black/25">
+      <div className="notepad-controls flex items-center gap-2 px-3 pt-2 pb-1">
         <button
           type="button"
           aria-label="Previous page"
-          className={`${turnClass} notepad-prev`}
+          className={`${prevClass} notepad-prev`}
           onClick={nav.prev}
           disabled={!nav.canPrev}
         >
@@ -40,14 +49,14 @@ export function NotepadDock({ nav, where, section }: NotepadDockProps) {
         </button>
         <p
           aria-live="polite"
-          className="notepad-where min-w-0 flex-1 truncate text-center font-serif text-[15px] text-desk-muted italic"
+          className="notepad-where min-w-0 flex-1 truncate text-center font-serif text-sm text-desk-muted italic"
         >
           {where}
         </p>
         <button
           type="button"
           aria-label="Next page"
-          className={`${turnClass} notepad-next`}
+          className={`${nextClass} notepad-next`}
           onClick={nav.next}
           disabled={!nav.canNext}
         >
@@ -56,7 +65,7 @@ export function NotepadDock({ nav, where, section }: NotepadDockProps) {
         </button>
       </div>
       <nav aria-label="Sections" className="notepad-tabs min-w-0">
-        <ul className="grid grid-cols-5 gap-0.5 px-1">
+        <ul className="grid grid-cols-6 gap-0.5 px-1">
           {sectionTabs(today()).map((tab) => {
             const active = section !== null && tab.sections.includes(section)
             return (
@@ -65,7 +74,7 @@ export function NotepadDock({ nav, where, section }: NotepadDockProps) {
                   to={tab.to}
                   onClick={follow(tab.to)}
                   aria-current={active ? 'page' : undefined}
-                  className={`group flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-xl px-0.5 py-1 text-[11px] leading-tight font-semibold transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-desk-text ${
+                  className={`${tabClass} ${
                     active ? 'text-desk-text' : 'text-desk-muted hover:text-desk-text'
                   }`}
                 >
@@ -81,6 +90,18 @@ export function NotepadDock({ nav, where, section }: NotepadDockProps) {
               </li>
             )
           })}
+          <li className="min-w-0">
+            <button
+              type="button"
+              onClick={showSettings}
+              className={`${tabClass} text-desk-muted hover:text-desk-text`}
+            >
+              <span className="flex h-7 w-12 items-center justify-center rounded-full">
+                <GearIcon size={20} />
+              </span>
+              <span className="max-w-full truncate">Settings</span>
+            </button>
+          </li>
         </ul>
       </nav>
     </div>

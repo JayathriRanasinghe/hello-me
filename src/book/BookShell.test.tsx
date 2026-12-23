@@ -157,7 +157,7 @@ describe('BookShell on a narrow screen (notepad mode)', () => {
     expect(document.querySelector('.notepad')).not.toBeNull()
     const sections = screen.getByRole('navigation', { name: 'Sections' })
     expect(within(sections).getByRole('link', { name: 'Today' })).toHaveAttribute('aria-current', 'page')
-    expect(within(sections).getByRole('link', { name: 'Poya' })).not.toHaveAttribute('aria-current')
+    expect(within(sections).getByRole('link', { name: 'Holidays' })).not.toHaveAttribute('aria-current')
     expect(screen.getByRole('button', { name: 'Write today' })).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole('button', { name: 'Next page' }))

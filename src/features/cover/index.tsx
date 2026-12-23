@@ -42,7 +42,7 @@ export function CoverRoute() {
         <button
           type="button"
           onClick={next}
-          className="absolute bottom-[min(52px,9.3cqw)] left-[min(58px,10.36cqw)] h-12 cursor-pointer rounded-full bg-forest px-[26px] font-sans text-[15px] font-semibold text-cream shadow-sm transition-colors hover:bg-[#2b4733] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-cream"
+          className="absolute bottom-[min(52px,9.3cqw)] left-[min(58px,10.36cqw)] h-12 cursor-pointer rounded-full bg-forest px-[26px] font-sans text-[15px] font-semibold text-cream shadow-sm transition-colors hover:brightness-125 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-cream"
         >
           Open the book
         </button>

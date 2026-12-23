@@ -46,7 +46,7 @@ export function DaysToRemember({ month, special, reminders, onToggleReminders }:
 
       <div className="-mr-2 min-h-0 grow overflow-y-auto pr-2">
         {special === null ? (
-          <p className="rounded-md border border-dashed border-[#b7a47e] p-4 font-sans text-sm leading-relaxed text-muted">
+          <p className="rounded-md border border-dashed border-line-strong p-4 font-sans text-sm leading-relaxed text-muted">
             Poya and holiday dates for {year} haven't been added yet.{' '}
             <span className="text-diary underline underline-offset-2">
               Contributors: see CONTRIBUTING.md to add src/features/calendar/data/{year}.json.
@@ -77,7 +77,7 @@ export function DaysToRemember({ month, special, reminders, onToggleReminders }:
         Remind me the evening before each Poya
         <span
           aria-hidden="true"
-          className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${reminders ? 'bg-calendar' : 'bg-[#8a7a66]'}`}
+          className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${reminders ? 'bg-calendar' : 'bg-line-strong'}`}
         >
           <span
             className={`absolute top-[3px] size-[22px] rounded-full bg-white transition-[left] ${reminders ? 'left-[23px]' : 'left-[3px]'}`}
@@ -103,7 +103,7 @@ function DayList({ days }: { days: SpecialDay[] }) {
       {days.map((d) => (
         <li
           key={`${d.date}-${d.name}`}
-          className="flex items-center gap-4 border-b border-[#e1d2b0] py-3 @max-[27rem]/page:gap-3 @max-[27rem]/page:py-2.5"
+          className="flex items-center gap-4 border-b border-line py-3 @max-[27rem]/page:gap-3 @max-[27rem]/page:py-2.5"
         >
           <span
             aria-hidden="true"

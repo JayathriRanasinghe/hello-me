@@ -25,6 +25,14 @@
   --color-muted: #6b5a48;
   --color-chip: #e4d8bc;
   --color-sticky: #f6e7a8;
+  /* small labels, prompts, warnings and hairlines on paper */
+  --color-label: #5a4632;
+  --color-prompt: #6b4a12;
+  --color-danger: #8e3046;
+  --color-line: #e1d2b0;
+  --color-line-strong: #b7a47e;
+  --color-curl: #e6dcc4;
+  --color-leaf: #f6f0e2;
 
   /* section accents (text on paper, all ≥ 4.5:1) */
   --color-diary: #3e6e8e;

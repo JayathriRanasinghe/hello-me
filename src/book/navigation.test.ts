@@ -208,7 +208,7 @@ describe('locationLabel', () => {
     expect(locationLabel('/day/2026-12-17', TODAY)).toBe('Thursday 17 Dec')
     expect(locationLabel('/day/2025-12-17', TODAY)).toBe('Wednesday 17 Dec 2025')
     expect(locationLabel('/good-things/2026-12', TODAY)).toBe('Good things · December')
-    expect(locationLabel('/calendar/2025-11', TODAY)).toBe('Poya & days · November 2025')
+    expect(locationLabel('/calendar/2025-11', TODAY)).toBe('Holidays · November 2025')
     expect(locationLabel('/nope', TODAY)).toBe('')
   })
 })

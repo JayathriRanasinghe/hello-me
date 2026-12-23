@@ -70,7 +70,7 @@ export function FutureSelfPage({ letters }: { letters: Letter[] | undefined }) {
                       <button
                         type="button"
                         onClick={() => setReading(l)}
-                        className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 border-b border-[#e1d2b0] bg-transparent px-1 text-left hover:bg-cream/50 focus-visible:outline-2 focus-visible:outline-ink"
+                        className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 border-b border-line bg-transparent px-1 text-left hover:bg-chip/50 focus-visible:outline-2 focus-visible:outline-ink"
                       >
                         <span className="min-w-0 font-hand text-2xl">{l.title}</span>
                         <span className="shrink-0 font-sans text-[13px] font-semibold text-letters @max-[27rem]/page:text-sm">
@@ -140,7 +140,7 @@ function FutureLetterEditor({ onDone }: { onDone: () => void }) {
         id={bodyId}
         value={body}
         onChange={(e) => setBody(e.target.value)}
-        className={`${ruledText} resize-none border-0 bg-transparent px-1 outline-none focus-visible:bg-cream/30`}
+        className={`${ruledText} resize-none border-0 bg-transparent px-1 outline-none focus-visible:bg-chip/30`}
       />
       <div className="flex shrink-0 flex-wrap items-center gap-2">
         <label htmlFor={dateId} className="font-sans text-sm font-medium">
@@ -155,7 +155,7 @@ function FutureLetterEditor({ onDone }: { onDone: () => void }) {
           aria-describedby={hintId}
           aria-invalid={!isValidOpensOn(opensOn, now)}
           onChange={(e) => setOpensOn(e.target.value)}
-          className="min-h-11 rounded border border-[#b7a47e] bg-paper px-2 font-sans text-sm text-ink"
+          className="min-h-11 rounded border border-line-strong bg-paper px-2 font-sans text-sm text-ink"
         />
       </div>
       <p id={hintId} className="shrink-0 font-sans text-[13px] text-muted @max-[27rem]/page:text-sm">

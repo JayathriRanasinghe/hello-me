@@ -50,18 +50,18 @@
 
 /* Folded page corners (buttons). */
 .book-curl {
-  background: linear-gradient(135deg, transparent 50%, #e6dcc4 50%, #f6f0e2 80%);
+  background: linear-gradient(135deg, transparent 50%, var(--color-curl) 50%, var(--color-leaf) 80%);
   border: 0;
   cursor: pointer;
 }
 .book-curl:hover {
-  background: linear-gradient(135deg, transparent 40%, #e6dcc4 40%, #f6f0e2 80%);
+  background: linear-gradient(135deg, transparent 40%, var(--color-curl) 40%, var(--color-leaf) 80%);
 }
 .book-curl-start {
-  background: linear-gradient(225deg, transparent 50%, #e6dcc4 50%, #f6f0e2 80%);
+  background: linear-gradient(225deg, transparent 50%, var(--color-curl) 50%, var(--color-leaf) 80%);
 }
 .book-curl-start:hover {
-  background: linear-gradient(225deg, transparent 40%, #e6dcc4 40%, #f6f0e2 80%);
+  background: linear-gradient(225deg, transparent 40%, var(--color-curl) 40%, var(--color-leaf) 80%);
 }
 .book-curl:focus-visible {
   outline: 3px solid var(--color-ink);
@@ -83,7 +83,7 @@
   animation-fill-mode: forwards;
 }
 .book-leaf-paper {
-  background-color: #f6f0e2;
+  background-color: var(--color-leaf);
   background-image: radial-gradient(rgb(120 90 50 / 0.05) 1px, transparent 1px);
   background-size: 6px 6px;
 }
@@ -145,7 +145,7 @@
   box-shadow:
     0 4px 0 -1px var(--color-paper-edge),
     0 8px 0 -3px var(--color-paper-edge-2),
-    0 12px 0 -5px #c9b78c,
+    0 12px 0 -5px var(--color-paper-edge-2),
     0 24px 50px rgb(0 0 0 / 0.5);
 }
 .notepad-sheet {

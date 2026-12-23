@@ -18,6 +18,6 @@ export function contentsEntries(date: ISODate): ContentsEntry[] {
     { label: 'Letters', path: paths.letters, page: LETTERS_PAGES.left },
     { label: 'Daily pages', path: paths.today, page: dayPages(`${year}-01-01`).left },
     { label: 'Good things', path: paths.goodThings(month), page: goodThingsPages(month).left },
-    { label: 'Poya & days', path: paths.calendar(month), page: calendarPages(month).left },
+    { label: 'Holidays', path: paths.calendar(month), page: calendarPages(month).left },
   ]
 }

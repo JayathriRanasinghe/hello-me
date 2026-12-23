@@ -37,7 +37,7 @@ export function UnfoldedPage({ summary, picked }: UnfoldedPageProps) {
                   isPicked ? 'ring-2 ring-gratitude/70' : ''
                 }`}
               >
-                <div className="text-xs font-semibold tracking-[.12em] text-[#5A4632] uppercase">
+                <div className="text-xs font-semibold tracking-[.12em] text-label uppercase">
                   {isPicked && <span className="sr-only">Just picked: </span>}
                   {dayAndMonth(note.date)}
                 </div>

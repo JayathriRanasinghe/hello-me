@@ -49,8 +49,8 @@ export function Overlay({
 
 export const pillButton =
   'min-h-11 cursor-pointer rounded-full px-[22px] font-sans text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-60'
-export const primaryButton = `${pillButton} bg-letters text-white hover:bg-[#5a4b82]`
-export const secondaryButton = `${pillButton} border border-ink bg-transparent text-ink hover:bg-cream/50`
+export const primaryButton = `${pillButton} bg-letters text-paper hover:brightness-110`
+export const secondaryButton = `${pillButton} border border-ink bg-transparent text-ink hover:bg-chip/50`
 
 /** Handwritten letter text on ruled lines; scrolls inside its own box. */
 export const ruledText =
