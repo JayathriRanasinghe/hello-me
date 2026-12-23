@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { VisionItem } from '@/data/models'
-import { MAX_DREAMS, nextOrder, parseYear, splitBoard, tileLook } from './vision'
+import { nextOrder, parseYear, sheetCount, splitBoard, tileLook } from './vision'
 
 const item = (order: number): VisionItem => ({
   id: `id-${order}`,
@@ -33,10 +33,19 @@ describe('splitBoard', () => {
     expect(left.map((i) => i.order)).toEqual([0, 1, 2])
     expect(right.map((i) => i.order)).toEqual([3, 4])
   })
-  it('never shows more than six', () => {
+  it('shows six per sheet and puts the rest on later sheets', () => {
     const items = Array.from({ length: 9 }, (_, i) => item(i))
-    const { left, right } = splitBoard(items)
-    expect(left.length + right.length).toBe(MAX_DREAMS)
+    const first = splitBoard(items, 0)
+    expect(first.left.length + first.right.length).toBe(6)
+    const second = splitBoard(items, 1)
+    expect(second.left.map((i) => i.order)).toEqual([6, 7, 8])
+    expect(second.right).toEqual([])
+  })
+  it('counts sheets, with at least one', () => {
+    expect(sheetCount(0)).toBe(1)
+    expect(sheetCount(6)).toBe(1)
+    expect(sheetCount(7)).toBe(2)
+    expect(sheetCount(13)).toBe(3)
   })
   it('handles an empty board', () => {
     expect(splitBoard([])).toEqual({ left: [], right: [] })

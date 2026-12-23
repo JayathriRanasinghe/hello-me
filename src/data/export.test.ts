@@ -62,7 +62,7 @@ describe('exportMarkdown', () => {
     expect(md).toContain('**What made you smile?**\n\nA cat.')
     expect(md).toContain('Tags: #rain')
     expect(md).not.toContain('Gone')
-    expect(md).toContain('## Vision board\n\n### 2027\n\n- **Travel:** See Ella')
+    expect(md).toContain('## Vision board\n\n### 2027\n\n- [ ] **Travel:** See Ella')
     expect(md).toContain('### To me, next year')
     expect(md).toContain('Sealed until 18 December 2027.')
     expect(md).not.toContain('TOP SECRET BODY')

@@ -1,8 +1,8 @@
 import type { VisionCategory, VisionItem } from '@/data/models'
 
-/** A vision board fits six dreams: three on each page. */
-export const MAX_DREAMS = 6
+/** A board sheet shows six dreams, three on each page; more dreams go on further sheets. */
 export const PER_PAGE = 3
+export const PER_SHEET = PER_PAGE * 2
 export const MAX_DREAM_LENGTH = 80
 
 export const CATEGORIES: readonly VisionCategory[] = [
@@ -62,10 +62,19 @@ export function parseYear(param: string | undefined): number | null {
   return y >= 2000 && y <= 2100 ? y : null
 }
 
-/** First three dreams on the left page, the rest (up to three) on the right. */
-export function splitBoard(items: readonly VisionItem[]): { left: VisionItem[]; right: VisionItem[] } {
-  const sorted = [...items].sort((a, b) => a.order - b.order).slice(0, MAX_DREAMS)
-  return { left: sorted.slice(0, PER_PAGE), right: sorted.slice(PER_PAGE) }
+/** How many six-dream sheets a board needs (always at least one). */
+export function sheetCount(count: number): number {
+  return Math.max(1, Math.ceil(count / PER_SHEET))
+}
+
+/** One sheet of the board: its first three dreams on the left page, the next three on the right. */
+export function splitBoard(
+  items: readonly VisionItem[],
+  sheet = 0,
+): { left: VisionItem[]; right: VisionItem[] } {
+  const sorted = [...items].sort((a, b) => a.order - b.order)
+  const page = sorted.slice(sheet * PER_SHEET, (sheet + 1) * PER_SHEET)
+  return { left: page.slice(0, PER_PAGE), right: page.slice(PER_PAGE) }
 }
 
 /** `order` for a newly pinned dream: after every existing one. */

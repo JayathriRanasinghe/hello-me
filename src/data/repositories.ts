@@ -199,6 +199,7 @@ export const visionRepo = {
           text: checkText(item.text, 'text'),
           photoId: photoId === null ? null : checkId(photoId, 'photoId'),
           order,
+          done: checkBoolean(item.done ?? current?.done ?? false, 'done'),
         }
         if (current && unchanged(current, next)) return { result: current, wrote: false }
         const record = stamp(next)

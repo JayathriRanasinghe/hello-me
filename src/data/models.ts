@@ -44,6 +44,8 @@ export interface VisionItem extends Syncable {
   text: string
   photoId: string | null
   order: number
+  /** Achieved. Optional so items saved before this existed (and their Drive copies) still load as "not done". */
+  done?: boolean
 }
 
 export interface Letter extends Syncable {

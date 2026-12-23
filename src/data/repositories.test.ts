@@ -103,6 +103,21 @@ describe('dayRepo', () => {
 })
 
 describe('visionRepo', () => {
+  it('marks a dream done and keeps it done through later edits', async () => {
+    const a = await visionRepo.save({ year: 2027, category: 'travel', text: 'Ella', photoId: null })
+    expect(a.done).toBe(false)
+    await visionRepo.save({ ...a, done: true })
+    const edited = await visionRepo.save({
+      id: a.id,
+      year: 2027,
+      category: 'travel',
+      text: 'Ella rock',
+      photoId: null,
+    })
+    expect(edited.done).toBe(true)
+    expect((await visionRepo.list(2027))[0]).toMatchObject({ text: 'Ella rock', done: true })
+  })
+
   it('puts new items last in their year and lists by order', async () => {
     const a = await visionRepo.save({ year: 2027, category: 'travel', text: 'Ella', photoId: null })
     const b = await visionRepo.save({ year: 2027, category: 'health', text: 'Swim', photoId: null })

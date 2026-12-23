@@ -70,3 +70,22 @@
   --color-tab-calendar: #2b4739;
   --color-poya-fill: #7a5a22;
 }
+
+/*
+ * Pastel surfaces (vision cards, the dream editor) stay light in dark mode, so the ink on them
+ * goes back to the light-mode colours inside them.
+ */
+.light-surface {
+  color-scheme: light;
+  --color-paper: #faf6ec;
+  --color-ink: #2a2f45;
+  --color-muted: #6b5a48;
+  --color-chip: #e4d8bc;
+  --color-label: #5a4632;
+  --color-prompt: #6b4a12;
+  --color-danger: #8e3046;
+  --color-line: #e1d2b0;
+  --color-line-strong: #b7a47e;
+  --color-calendar: #2f7a5a;
+  color: var(--color-ink);
+}

@@ -120,7 +120,7 @@ export async function exportMarkdown(options: ExportOptions = {}): Promise<strin
     for (const year of years) {
       out.push(`### ${year}`, '')
       for (const v of data.vision.filter((x) => x.year === year))
-        out.push(`- **${CATEGORY_LABELS[v.category]}:** ${v.text.trim()}`)
+        out.push(`- ${v.done ? '[x]' : '[ ]'} **${CATEGORY_LABELS[v.category]}:** ${v.text.trim()}`)
       out.push('')
     }
   }

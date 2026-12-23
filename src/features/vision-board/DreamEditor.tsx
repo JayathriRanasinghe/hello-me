@@ -49,7 +49,7 @@ export function DreamEditor({ initial, onSave, onCancel, onDelete }: DreamEditor
       aria-labelledby={titleId}
       onSubmit={submit}
       onKeyDown={onKeyDown}
-      className="absolute inset-x-0 top-0 z-10 flex flex-col gap-4 p-6 shadow-[0_8px_22px_rgb(0_0_0/.2)] @max-[27rem]/page:max-h-full @max-[27rem]/page:gap-3 @max-[27rem]/page:overflow-y-auto @max-[27rem]/page:p-4"
+      className="light-surface absolute inset-x-0 top-0 z-10 flex flex-col gap-4 p-6 shadow-[0_8px_22px_rgb(0_0_0/.2)] @max-[27rem]/page:max-h-full @max-[27rem]/page:gap-3 @max-[27rem]/page:overflow-y-auto @max-[27rem]/page:p-4"
       style={{ background: style.bg }}
     >
       <h3 id={titleId} className="font-serif text-2xl font-semibold text-ink @max-[27rem]/page:text-[22px]">

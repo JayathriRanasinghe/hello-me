@@ -8,13 +8,13 @@ import { today } from '@/lib/dates'
 import { newId } from '@/lib/ids'
 import { DreamEditor } from './DreamEditor'
 import { DreamTile } from './DreamTile'
-import { MAX_DREAMS, PER_PAGE, nextOrder, parseYear, splitBoard } from './vision'
+import { PER_PAGE, PER_SHEET, nextOrder, parseYear, sheetCount, splitBoard } from './vision'
 
 type Editing = { kind: 'new' } | { kind: 'edit'; item: VisionItem } | null
 
 const fail = (what: string) => (err: unknown) => console.error(what, err)
 
-/** "/vision/:year" — six pinned dreams for a year. */
+/** "/vision/:year" — the dreams pinned for a year, six to a sheet. */
 export function VisionRoute() {
   const { year: param } = useParams()
   const year = parseYear(param)
@@ -25,10 +25,14 @@ export function VisionRoute() {
 function VisionBoard({ year }: { year: number }) {
   const items = useVisionItems(year)
   const [editing, setEditing] = useState<Editing>(null)
+  const [sheetWanted, setSheet] = useState(0)
   const loading = items === undefined
-  const { left, right } = splitBoard(items ?? [])
+  const total = items?.length ?? 0
+  const sheets = sheetCount(total)
+  // Stay on a sheet that exists when dreams are removed (here or on another device).
+  const sheet = Math.min(sheetWanted, sheets - 1)
+  const { left, right } = splitBoard(items ?? [], sheet)
   const count = left.length + right.length
-  const full = count >= MAX_DREAMS
 
   const save = (category: VisionCategory, text: string) => {
     if (editing?.kind === 'edit') {
@@ -36,8 +40,18 @@ function VisionBoard({ year }: { year: number }) {
       visionRepo.save({ ...rest, category, text }).catch(fail('Could not save the dream'))
     } else {
       visionRepo
-        .save({ id: newId(), year, category, text, photoId: null, order: nextOrder(items ?? []) })
+        .save({
+          id: newId(),
+          year,
+          category,
+          text,
+          photoId: null,
+          order: nextOrder(items ?? []),
+          done: false,
+        })
         .catch(fail('Could not pin the dream'))
+      // Show the sheet the new dream lands on.
+      setSheet(Math.floor(total / PER_SHEET))
     }
     setEditing(null)
   }
@@ -62,6 +76,11 @@ function VisionBoard({ year }: { year: number }) {
     )
   }
 
+  const toggleDone = (item: VisionItem) => {
+    const { updatedAt: _u, deleted: _d, ...rest } = item
+    visionRepo.save({ ...rest, done: !item.done }).catch(fail('Could not update the dream'))
+  }
+
   const tiles = (list: VisionItem[], offset: number, wideIndex: number) =>
     list.map((item, i) => (
       <DreamTile
@@ -70,6 +89,7 @@ function VisionBoard({ year }: { year: number }) {
         index={offset + i}
         wide={list.length === PER_PAGE ? i === wideIndex : list.length === 1}
         onEdit={() => setEditing({ kind: 'edit', item })}
+        onToggleDone={() => toggleDone(item)}
       />
     ))
 
@@ -87,7 +107,7 @@ function VisionBoard({ year }: { year: number }) {
             <Board>
               {loading ? (
                 <p className="col-span-2 font-sans text-sm text-muted">Opening the board…</p>
-              ) : count === 0 ? (
+              ) : total === 0 ? (
                 <p className="col-span-2 mt-6 font-hand text-[28px] leading-[1.2] text-muted @max-[27rem]/page:mt-2 @max-[27rem]/page:text-[24px]">
                   Nothing pinned yet. What would make {year} a good year? Pin a dream on the next page.
                 </p>
@@ -103,12 +123,8 @@ function VisionBoard({ year }: { year: number }) {
         <Page number={VISION_PAGES.right} label={`Vision board, ${year}, continued`}>
           <div className="relative flex h-full flex-col gap-5 text-ink @max-[27rem]/page:gap-3">
             <Board className="mt-3 @max-[27rem]/page:mt-0">{tiles(right, PER_PAGE, 2)}</Board>
-            {!loading &&
-              (full ? (
-                <p className="text-center font-serif text-lg text-muted italic">
-                  A vision board fits six dreams.
-                </p>
-              ) : (
+            {!loading && (
+              <>
                 <button
                   type="button"
                   onClick={() => setEditing({ kind: 'new' })}
@@ -128,7 +144,36 @@ function VisionBoard({ year }: { year: number }) {
                   </svg>
                   Pin a dream
                 </button>
-              ))}
+                {sheets > 1 && (
+                  <nav
+                    aria-label="Board sheets"
+                    className="mt-auto flex items-center justify-center gap-3 font-sans text-sm text-muted"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setSheet(sheet - 1)}
+                      disabled={sheet === 0}
+                      aria-label="Previous dreams"
+                      className={pagerButton}
+                    >
+                      ‹
+                    </button>
+                    <span aria-live="polite">
+                      Dreams {sheet * PER_SHEET + 1}–{sheet * PER_SHEET + count} of {total}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setSheet(sheet + 1)}
+                      disabled={sheet >= sheets - 1}
+                      aria-label="More dreams"
+                      className={pagerButton}
+                    >
+                      ›
+                    </button>
+                  </nav>
+                )}
+              </>
+            )}
             {editorFor('right')}
           </div>
         </Page>
@@ -136,6 +181,9 @@ function VisionBoard({ year }: { year: number }) {
     />
   )
 }
+
+const pagerButton =
+  'grid size-11 cursor-pointer place-items-center rounded-full border border-line-strong bg-transparent text-xl leading-none text-ink hover:bg-chip/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-default disabled:opacity-35 disabled:hover:bg-transparent'
 
 function Board({ children, className = '' }: { children: ReactNode; className?: string }) {
   // On a phone the tiles shrink, and if the page is still too short the board scrolls (padding keeps the tape and tilt
