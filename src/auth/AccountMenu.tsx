@@ -86,7 +86,9 @@ export function AccountMenu() {
             'Signing in…'
           ) : (
             <>
-              Sign in<span className="max-[440px]:hidden">&nbsp;with Google</span>
+              <span>
+                Sign in<span className="max-[440px]:hidden"> with Google</span>
+              </span>
             </>
           )}
         </button>

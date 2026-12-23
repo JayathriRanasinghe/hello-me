@@ -21,7 +21,7 @@ export function TagEditor({ tags, onChange, disabled }: TagEditorProps) {
   return (
     <ul
       aria-label="Tags"
-      className="flex max-h-[92px] shrink-0 flex-wrap items-center gap-2 overflow-y-auto py-0.5"
+      className="flex max-h-[96px] shrink-0 flex-wrap items-center gap-2 overflow-y-auto py-1 [scrollbar-width:none]"
     >
       {tags.map((tag) => (
         <li
