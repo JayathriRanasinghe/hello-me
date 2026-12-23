@@ -9,6 +9,7 @@ import '@fontsource/caveat/600.css'
 import './styles/index.css'
 import { router } from './app/router'
 import { onLocalChange, requestPersistentStorage } from './data'
+import { LockGate } from './lock'
 import { SettingsPanel, StorageNotice, startAppearance } from './settings'
 import { SyncProvider } from './sync'
 
@@ -23,10 +24,12 @@ const stopWatching = onLocalChange(() => {
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <SyncProvider>
-      <RouterProvider router={router} />
-      <SettingsPanel />
-      <StorageNotice />
-    </SyncProvider>
+    <LockGate>
+      <SyncProvider>
+        <RouterProvider router={router} />
+        <SettingsPanel />
+        <StorageNotice />
+      </SyncProvider>
+    </LockGate>
   </StrictMode>,
 )

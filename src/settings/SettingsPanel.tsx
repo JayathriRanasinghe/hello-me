@@ -3,6 +3,7 @@ import { THEMES, useAppearance, type ColorMode } from './appearance'
 import { useSettingsPanel } from './panelStore'
 import { BackupSection } from './BackupSection'
 import { DeviceSection } from './DeviceSection'
+import { LockSection } from './LockSection'
 import { SyncSection } from './SyncSection'
 
 const MODES: { id: ColorMode; label: string }[] = [
@@ -148,6 +149,7 @@ export function SettingsPanel() {
         <p className="mt-3 text-xs text-muted">Appearance is saved on this device only.</p>
 
         <SyncSection />
+        <LockSection />
         <BackupSection />
         <DeviceSection />
 

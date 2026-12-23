@@ -1,0 +1,64 @@
+/* Padlock animations for the lock screen. */
+.lock-shackle {
+  transform-box: view-box;
+  transform-origin: 86px 66px;
+  transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.lock-shackle-open {
+  transform: translateY(-14px) rotate(28deg);
+}
+
+.lock-shake {
+  animation: lock-shake 0.45s ease-in-out;
+}
+@keyframes lock-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-10px);
+  }
+  40% {
+    transform: translateX(9px);
+  }
+  60% {
+    transform: translateX(-6px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+.lock-screen {
+  animation: lock-in 0.2s ease-out;
+}
+.lock-screen-leaving {
+  animation: lock-out 0.35s ease-in 0.3s forwards;
+}
+@keyframes lock-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes lock-out {
+  to {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+.lock-key:focus-visible {
+  outline: 3px solid var(--color-forest);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lock-shackle,
+  .lock-shake,
+  .lock-screen,
+  .lock-screen-leaving {
+    transition: none;
+    animation-duration: 0.01ms;
+  }
+}
