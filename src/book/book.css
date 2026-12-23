@@ -237,16 +237,18 @@
   }
 }
 @keyframes notepad-flip-prev {
+  /* The page before comes back down over the rings, lands on the pad, then fades into the page itself. */
   0% {
-    transform: rotateX(180deg);
-    opacity: 0;
+    transform: perspective(1600px) rotateX(-96deg);
+    opacity: 1;
   }
-  30% {
+  55% {
+    transform: perspective(1600px) rotateX(0deg);
     opacity: 1;
   }
   100% {
-    transform: rotateX(0deg);
-    opacity: 1;
+    transform: perspective(1600px) rotateX(0deg);
+    opacity: 0;
   }
 }
 

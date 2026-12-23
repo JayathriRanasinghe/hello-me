@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useAuthStore } from '@/auth'
+import { useWelcome } from '@/welcome'
 import { atRiskOfEviction } from './eviction'
 import { useSettingsPanel } from './panelStore'
 
@@ -24,8 +25,10 @@ export function StorageNotice() {
   const status = useAuthStore((s) => s.status)
   const showSettings = useSettingsPanel((s) => s.show)
   const [hidden, setHidden] = useState(() => snoozed() || !atRiskOfEviction())
+  const welcoming = useWelcome((s) => s.open)
 
-  if (hidden || status === 'signedIn' || status === 'signingIn') return null
+  // One thing at a time: the welcome guide first, then this.
+  if (hidden || welcoming || status === 'signedIn' || status === 'signingIn') return null
 
   const dismiss = () => {
     try {

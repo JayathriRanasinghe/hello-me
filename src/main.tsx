@@ -10,8 +10,9 @@ import './styles/index.css'
 import { router } from './app/router'
 import { onLocalChange, requestPersistentStorage } from './data'
 import { LockGate } from './lock'
-import { SettingsPanel, StorageNotice, startAppearance } from './settings'
+import { SettingsPanel, StorageNotice, startAppearance, useSettingsPanel } from './settings'
 import { SyncProvider } from './sync'
+import { WelcomeGuide } from './welcome'
 
 startAppearance()
 
@@ -29,6 +30,10 @@ createRoot(document.getElementById('root')!).render(
         <RouterProvider router={router} />
         <SettingsPanel />
         <StorageNotice />
+        <WelcomeGuide
+          onStart={() => void router.navigate('/today')}
+          onOpenSettings={() => useSettingsPanel.getState().show()}
+        />
       </SyncProvider>
     </LockGate>
   </StrictMode>,

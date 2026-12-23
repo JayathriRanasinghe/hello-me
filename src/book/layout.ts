@@ -25,7 +25,8 @@ export const NOTEPAD_DESK = 12
 
 /**
  * Notepad page-turn timing. The leaf is blank paper, so the content swaps while the leaf covers
- * the page: right away when it lifts off (next), once it has landed (previous).
+ * the page: right away when it lifts off (next), once it has landed, about halfway (previous),
+ * after which it fades into the page.
  */
 export const NOTEPAD_SWAP_NEXT_MS = 40
-export const NOTEPAD_SWAP_PREV_MS = 730
+export const NOTEPAD_SWAP_PREV_MS = 400

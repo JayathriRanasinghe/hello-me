@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { THEMES, useAppearance, type ColorMode } from './appearance'
+import { useWelcome } from '@/welcome'
 import { useSettingsPanel } from './panelStore'
 import { BackupSection } from './BackupSection'
 import { DeviceSection } from './DeviceSection'
@@ -154,6 +155,25 @@ export function SettingsPanel() {
           <LockSection />
           <BackupSection />
           <DeviceSection />
+
+          <section aria-labelledby="help-heading" className="mt-6">
+            <h3
+              id="help-heading"
+              className="mb-2 text-xs font-semibold tracking-[.12em] text-label uppercase"
+            >
+              Help
+            </h3>
+            <button
+              type="button"
+              onClick={() => {
+                hide()
+                useWelcome.getState().show()
+              }}
+              className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-line-strong px-5 text-sm font-semibold text-ink hover:bg-chip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            >
+              Show the welcome guide
+            </button>
+          </section>
 
           <p className="mt-6 border-t border-line pt-4 text-sm text-muted">
             <a
